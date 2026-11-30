@@ -3,6 +3,8 @@
 > Estado: la generación automática de imágenes no está disponible (16–17/11/2026: sin credenciales válidas y cuota gratuita de Google agotada hasta mañana).
 > La carta de Cristiano Ronaldo (`CR7_DIAMANTE_MADRID_vista_previa.png`) es la referencia de estilo aprobada.
 > Estas 9 cartas se pueden generar con la misma herramienta que se usó para la de CR7, o mañana con la integración, cuando vuelva la cuota.
+>
+> **Actualización 30/11/2026:** Di Stéfano, Raúl y Modrić ya tienen cartas de dos caras aportadas por el usuario (`assets/players/<id>/anverso.jpg` + `reverso.jpg`). Quedan 6: Benzema, Puskás, Zidane, Gento, Ramos y Casillas.
 
 ## Cómo generar cada carta
 

@@ -1743,3 +1743,13 @@ El rótulo rosa «Música» está pintado dentro de `fondomundomireia` (nota mus
 - Descartados: `mix-blend-mode:screen` (lava el mapa) y el PNG estático anterior `musica-guitarra.png` (se conserva como respaldo).
 - Verificado en local: sprite 1800x122 cargado, 120,9 px por paso (fotogramas 1 a 9), 0 errores de consola, clic a `areas-test.html?area=musica` intacto y rótulo libre (la guitarra acaba 5 px CSS por encima de la píldora).
 - Publicado en `main` en `3390c1d` (sprite animado) y `84a70d6` (movimiento reducido ralentizado a 2,7 s) y verificado en GitHub Pages el 28/11: HTML y sprite (`381.024 B`) en 200, animación activa, zona clicable y 0 errores de consola.
+
+## Carta de dos caras de Luka Modrić en Real Madrid Cromos (30/11/2026)
+
+El usuario aporta `modric_anverso_diamante.png` y `modric_reverso_estilo_diamante.png` (752×1008 cada uno) y pide añadirlos a los cromos «en 4.ª posición». El jugador ya estaba en `data/players.json` con `order: 4`, `assetPending: true` y `number: null`.
+
+- Conversión a JPEG q95 con `System.Drawing` (el sistema no tiene `magick`, `cwebp`, `ffmpeg`, `node` ni `python`): `assets/players/luka-modric/anverso.jpg` (469.042 B) y `reverso.jpg` (254.035 B), sin recortar ni reescalar porque ya venían a 752×1008, el tamaño de las demás caras.
+- `players.json`: `number: "04"`, `cardImageFront`, `cardImageBack` y `assetPending: false`. `index.html` ya soporta cartas de dos caras: foto real en MADRID, reverso real en TODOS y placa/panel HTML ocultos.
+- QA `tests/validar-datos.html`: la regla 8 pasa a 4 dorsales (07, 9, 7 y 04), la 9 a 3 pares anverso+reverso y se actualiza el texto de la 10. Resultado **11/11 PASS**.
+- Verificado en local: carta 04 con el anverso 752×1008 a 320×429 CSS, giro con el reverso, altura del escenario 429 px y 0 errores de consola.
+- Publicado y verificado en GitHub Pages.

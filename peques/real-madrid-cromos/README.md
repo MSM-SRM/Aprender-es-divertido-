@@ -1,6 +1,6 @@
 # Real Madrid — Cromos y juegos
 
-> **Estado:** Fase 2 en curso. **Integración DIAMANTE construida y verificada en local (16/11/2026):** `index.html` jugable con los 10 jugadores y 20 caras (MADRID/TODOS), datos en `data/players.json` y QA en `tests/validar-datos.html`. Sin publicar; pendientes: 9 retratos, cifras REVISAR, marcos Oro/Blanco-Violeta y quiz.
+> **Estado:** Fase 2 en curso. **Integración DIAMANTE construida y verificada (16/11/2026):** `index.html` jugable con los 10 jugadores y 20 caras (MADRID/TODOS), datos en `data/players.json` y QA en `tests/validar-datos.html`. Publicado y verificado en GitHub Pages; **4 cartas ya con imagen** (CR7, Di Stéfano, Raúl y Modrić) y 3 de ellas de dos caras. Pendientes: 6 retratos, cifras REVISAR, marcos Oro/Blanco-Violeta y quiz.
 > **Documento maestro:** [`PLAN_MAESTRO_REAL_MADRID_CROMOS.md`](PLAN_MAESTRO_REAL_MADRID_CROMOS.md). Es la fuente de verdad; este README solo resume el inventario, la estructura de datos y cómo continuar.
 > **Fecha del inventario:** 08/11/2026 · **Integración DIAMANTE:** 16/11/2026.
 
@@ -209,7 +209,7 @@ Verificado en local (17/11/2026), rediseño visual de la cara TODOS a petición 
 
 ## 7. Qué falta antes de completar el juego
 
-1. **9 cartas** (Di Stéfano, Raúl, Modrić, Benzema, Puskás, Zidane, Gento, Ramos y Casillas). El usuario prepara **3 diseños propios de dos caras** (CR7, Di Stéfano y Raúl): guardarlos en `Downloads\RM cromos` (una imagen con ambas caras o dos archivos por carta). El resto: prompts v2 en `assets/players/PROMPT_CARTAS_PENDIENTES.md`. Generación automática bloqueada el 17/11 (credencial de Grok inválida, cuota gratuita de Google agotada ~23 h); reintentar el 18/11 o generarlas a mano.
+1. **6 cartas** (Benzema, Puskás, Zidane, Gento, Ramos y Casillas). Ya integradas con diseños del usuario: **CR7** (una cara), **Di Stéfano**, **Raúl** y **Modrić** (dos caras, 752×1008 por cara). Para las que falten, guardar los archivos en `Downloads\RM cromos` (una imagen con ambas caras o dos archivos por carta) o usar los prompts v2 en `assets/players/PROMPT_CARTAS_PENDIENTES.md`. Generación automática bloqueada el 17/11 (credencial de Grok inválida, cuota gratuita de Google agotada ~23 h).
 2. **Cifras REVISAR y discrepancias** del dossier (`TAREAS.md`): asistencias históricas, títulos de Puskás/Gento/Modrić/Casillas/Raúl, carrera previa de Di Stéfano.
 3. **Marcos Oro y Blanco/Violeta** y las 40 cartas restantes de la lista de 50 (lista aún sin aprobar por el usuario).
 4. **Quiz «¿Quién es este jugador?»** con cuatro opciones y el modo de efemérides.
