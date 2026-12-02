@@ -624,7 +624,7 @@ function finishComplete() {
   $('resultGrade').textContent = grade ? ({ gold: 'ORO', silver: 'PLATA', bronze: 'BRONCE' })[grade] : 'SIN ESTRELLA';
 
   $('resultTitle').textContent =
-    grade === 'gold' ? (COMPLETE.score === COMPLETE.queue.length ? '¡Palabra perfecta!' : '¡Nivel superado!')
+    grade === 'gold' ? (COMPLETE.score === COMPLETE.queue.length ? '¡Nivel perfecto!' : '¡Nivel superado!')
     : grade === 'silver' ? '¡Muy bien!'
     : grade === 'bronze' ? '¡Buen trabajo!'
     : '¡Sigue practicando!';
