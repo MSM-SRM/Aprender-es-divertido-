@@ -670,7 +670,7 @@ $('changeLevel').addEventListener('click', showLevelSelect);
 $('backToHub').addEventListener('click', showHub);
 $('completeBack').addEventListener('click', showHub);
 
-fetch('data/completa-palabras.json')
+fetch('data/completa-palabras.json', { cache: 'no-store' })
   .then(r => { if (!r.ok) throw new Error('No se pudo cargar el banco de palabras'); return r.json(); })
   .then(data => {
     COMPLETE.data = data;
