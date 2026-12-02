@@ -1,0 +1,1516 @@
+{
+  "meta": {
+    "title": "Completa palabras",
+    "version": "1.0.0",
+    "last_checked": "2026-12-02",
+    "gameSize": 10,
+    "maxLetters": 12,
+    "maxUsesPerWord": 2,
+    "levels": [
+      {
+        "id": 1,
+        "key": "facil",
+        "name": "Fácil",
+        "count": 40,
+        "visible": "Faltan solo 1 o 2 letras",
+        "color": "#2f9e63",
+        "soft": "#e4f7ec",
+        "emoji": "🌱"
+      },
+      {
+        "id": 2,
+        "key": "normal",
+        "name": "Normal",
+        "count": 40,
+        "visible": "Se ve el 60 % o más de la palabra",
+        "color": "#2f7fd1",
+        "soft": "#e4f0ff",
+        "emoji": "🌿"
+      },
+      {
+        "id": 3,
+        "key": "dificil",
+        "name": "Difícil",
+        "count": 50,
+        "visible": "Se ve el 50 % o más de la palabra",
+        "color": "#d07a1f",
+        "soft": "#fff0dc",
+        "emoji": "🔥"
+      },
+      {
+        "id": 4,
+        "key": "elite",
+        "name": "Élite",
+        "count": 30,
+        "visible": "Solo se ve el 40 % de la palabra",
+        "color": "#8b4bd6",
+        "soft": "#f2e8ff",
+        "emoji": "💎"
+      }
+    ],
+    "themes": [
+      "comida",
+      "naturaleza",
+      "compras",
+      "camping",
+      "viajes",
+      "salud",
+      "escuela",
+      "coches",
+      "deporte",
+      "parque",
+      "playa",
+      "acciones",
+      "personas"
+    ]
+  },
+  "words": [
+    {
+      "w": "manzana",
+      "level": 1,
+      "type": "nombre",
+      "theme": "comida",
+      "def": "Fruta redonda, de piel roja o verde y pulpa crujiente, que crece en el manzano.",
+      "img": "imagenes/capibara-vocabulario/supermercado-01.jpg",
+      "emoji": "🍎"
+    },
+    {
+      "w": "plátano",
+      "level": 1,
+      "type": "nombre",
+      "theme": "comida",
+      "def": "Fruta alargada y amarilla, de pulpa blanda y dulce, que crece en racimos.",
+      "img": "imagenes/capibara-vocabulario/supermercado-09.jpg",
+      "emoji": "🍌"
+    },
+    {
+      "w": "naranja",
+      "level": 1,
+      "type": "nombre",
+      "theme": "comida",
+      "def": "Fruta redonda, de piel naranja y pulpa jugosa, rica en vitamina C.",
+      "img": "imagenes/capibara-vocabulario/supermercado-10.jpg",
+      "emoji": "🍊"
+    },
+    {
+      "w": "tomate",
+      "level": 1,
+      "type": "nombre",
+      "theme": "comida",
+      "def": "Fruta redonda y roja que se usa en ensaladas y salsas.",
+      "img": "imagenes/capibara-vocabulario/supermercado-08.jpg",
+      "emoji": "🍅"
+    },
+    {
+      "w": "queso",
+      "level": 1,
+      "type": "nombre",
+      "theme": "comida",
+      "def": "Alimento que se hace con leche cuajada y que puede ser fresco o curado.",
+      "img": "imagenes/capibara-vocabulario/supermercado-05.jpg",
+      "emoji": "🧀"
+    },
+    {
+      "w": "valle",
+      "level": 1,
+      "type": "nombre",
+      "theme": "naturaleza",
+      "def": "Terreno bajo y llano entre montañas, por donde suele pasar un río.",
+      "img": "imagenes/completa-palabras/valle.jpg",
+      "emoji": "🏞️",
+      "credit": "Foto: BIPROJYOTI · Wikimedia Commons · CC BY-SA 4.0"
+    },
+    {
+      "w": "carrito",
+      "level": 1,
+      "type": "nombre",
+      "theme": "compras",
+      "def": "Cesto con ruedas que se usa para llevar la compra.",
+      "img": "imagenes/capibara-vocabulario/supermercado-13.jpg",
+      "emoji": "🛒"
+    },
+    {
+      "w": "monedas",
+      "level": 1,
+      "type": "nombre",
+      "theme": "compras",
+      "def": "Piezas pequeñas de metal que sirven para pagar.",
+      "img": "imagenes/capibara-vocabulario/supermercado-18.jpg",
+      "emoji": "🪙"
+    },
+    {
+      "w": "linterna",
+      "level": 1,
+      "type": "nombre",
+      "theme": "camping",
+      "def": "Aparato portátil que da luz con pilas.",
+      "img": "imagenes/capibara-vocabulario/camping-03.jpg",
+      "emoji": "🔦"
+    },
+    {
+      "w": "brújula",
+      "level": 1,
+      "type": "nombre",
+      "theme": "camping",
+      "def": "Instrumento con una aguja que señala el norte.",
+      "img": "imagenes/capibara-vocabulario/camping-04.jpg",
+      "emoji": "🧭"
+    },
+    {
+      "w": "mochila",
+      "level": 1,
+      "type": "nombre",
+      "theme": "camping",
+      "def": "Bolsa con correas que se lleva en la espalda.",
+      "img": "imagenes/capibara-vocabulario/camping-05.jpg",
+      "emoji": "🎒"
+    },
+    {
+      "w": "fogata",
+      "level": 1,
+      "type": "nombre",
+      "theme": "camping",
+      "def": "Fuego pequeño que se hace al aire libre para calentarse o cocinar.",
+      "img": "imagenes/capibara-vocabulario/camping-07.jpg",
+      "emoji": "🔥"
+    },
+    {
+      "w": "botas",
+      "level": 1,
+      "type": "nombre",
+      "theme": "camping",
+      "def": "Calzado alto que cubre el pie y parte de la pierna.",
+      "img": "imagenes/capibara-vocabulario/camping-11.jpg",
+      "emoji": "🥾"
+    },
+    {
+      "w": "silbato",
+      "level": 1,
+      "type": "nombre",
+      "theme": "deporte",
+      "def": "Objeto pequeño que produce un sonido agudo al soplar.",
+      "img": "imagenes/capibara-vocabulario/camping-18.jpg",
+      "emoji": "📣"
+    },
+    {
+      "w": "avión",
+      "level": 1,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Máquina voladora con alas que transporta personas o cosas.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-01.jpg",
+      "emoji": "✈️"
+    },
+    {
+      "w": "maleta",
+      "level": 1,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Caja con asa que se usa para llevar ropa y objetos de viaje.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-05.jpg",
+      "emoji": "🧳"
+    },
+    {
+      "w": "piloto",
+      "level": 1,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Persona que conduce un avión.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-09.jpg",
+      "emoji": "👨‍✈️"
+    },
+    {
+      "w": "billete",
+      "level": 1,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Papel o documento que sirve para viajar o para pagar.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-14.jpg",
+      "emoji": "🎫"
+    },
+    {
+      "w": "tirita",
+      "level": 1,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Tira adhesiva que se pone sobre una herida pequeña.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-05.jpg",
+      "emoji": "🩹"
+    },
+    {
+      "w": "muletas",
+      "level": 1,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Bastones que ayudan a caminar a quien tiene una pierna lesionada.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-12.jpg",
+      "emoji": "🩼"
+    },
+    {
+      "w": "lápiz",
+      "level": 1,
+      "type": "nombre",
+      "theme": "escuela",
+      "def": "Instrumento con mina que sirve para escribir o dibujar.",
+      "img": "imagenes/capibara-vocabulario/escuela-01.jpg",
+      "emoji": "✏️"
+    },
+    {
+      "w": "cuaderno",
+      "level": 1,
+      "type": "nombre",
+      "theme": "escuela",
+      "def": "Conjunto de hojas unidas donde se escribe.",
+      "img": "imagenes/capibara-vocabulario/escuela-03.jpg",
+      "emoji": "📓"
+    },
+    {
+      "w": "tijeras",
+      "level": 1,
+      "type": "nombre",
+      "theme": "escuela",
+      "def": "Herramienta de dos hojas que sirve para cortar.",
+      "img": "imagenes/capibara-vocabulario/escuela-08.jpg",
+      "emoji": "✂️"
+    },
+    {
+      "w": "regla",
+      "level": 1,
+      "type": "nombre",
+      "theme": "escuela",
+      "def": "Instrumento plano y graduado que sirve para medir o trazar líneas.",
+      "img": "imagenes/capibara-vocabulario/escuela-10.jpg",
+      "emoji": "📏"
+    },
+    {
+      "w": "pincel",
+      "level": 1,
+      "type": "nombre",
+      "theme": "escuela",
+      "def": "Herramienta con pelos en la punta que sirve para pintar.",
+      "img": "imagenes/capibara-vocabulario/escuela-12.jpg",
+      "emoji": "🖌️"
+    },
+    {
+      "w": "pizarra",
+      "level": 1,
+      "type": "nombre",
+      "theme": "escuela",
+      "def": "Superficie donde se escribe o dibuja con tiza o rotulador.",
+      "img": "imagenes/capibara-vocabulario/escuela-15.jpg",
+      "emoji": "📝"
+    },
+    {
+      "w": "reloj",
+      "level": 1,
+      "type": "nombre",
+      "theme": "escuela",
+      "def": "Aparato que sirve para medir el tiempo y saber la hora.",
+      "img": "imagenes/capibara-vocabulario/escuela-19.jpg",
+      "emoji": "⏰"
+    },
+    {
+      "w": "coche",
+      "level": 1,
+      "type": "nombre",
+      "theme": "coches",
+      "def": "Vehículo de cuatro ruedas que sirve para transportar personas.",
+      "img": "imagenes/capibara-vocabulario/taller-coche-02.jpg",
+      "emoji": "🚗"
+    },
+    {
+      "w": "rueda",
+      "level": 1,
+      "type": "nombre",
+      "theme": "coches",
+      "def": "Pieza circular que gira y permite avanzar a un vehículo.",
+      "img": "imagenes/capibara-vocabulario/taller-coche-03.jpg",
+      "emoji": "🛞"
+    },
+    {
+      "w": "farmacia",
+      "level": 1,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Tienda donde se venden medicinas y productos para la salud.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-10.jpg",
+      "emoji": "💊"
+    },
+    {
+      "w": "correr",
+      "level": 1,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Moverse deprisa con las piernas.",
+      "img": null,
+      "emoji": "🏃"
+    },
+    {
+      "w": "saltar",
+      "level": 1,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Impulsarse hacia arriba con las piernas.",
+      "img": null,
+      "emoji": "🤸"
+    },
+    {
+      "w": "nadar",
+      "level": 1,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Moverse por el agua con brazos y piernas.",
+      "img": null,
+      "emoji": "🏊"
+    },
+    {
+      "w": "pintar",
+      "level": 1,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Hacer dibujos o colorear con pintura.",
+      "img": null,
+      "emoji": "🎨"
+    },
+    {
+      "w": "cantar",
+      "level": 1,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Producir sonidos musicales con la voz.",
+      "img": null,
+      "emoji": "🎤"
+    },
+    {
+      "w": "jugar",
+      "level": 1,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Divertirse con un juego o un juguete.",
+      "img": null,
+      "emoji": "🎮"
+    },
+    {
+      "w": "Sofía",
+      "level": 1,
+      "type": "nombre propio",
+      "theme": "personas",
+      "def": "Nombre propio de una niña del mundo de Mireia.",
+      "img": "imagenes/sofia.png",
+      "emoji": "👧"
+    },
+    {
+      "w": "Mireia",
+      "level": 1,
+      "type": "nombre propio",
+      "theme": "personas",
+      "def": "Nombre propio de la niña protagonista del mundo mágico.",
+      "img": "imagenes/mireia.png",
+      "emoji": "👧"
+    },
+    {
+      "w": "Naruto",
+      "level": 1,
+      "type": "nombre propio",
+      "theme": "personas",
+      "def": "Nombre del ninja protagonista de la aldea de la Hoja.",
+      "img": "imagenes/que-hora-es/naruto-hi.jpg",
+      "emoji": "🍥"
+    },
+    {
+      "w": "Capi",
+      "level": 1,
+      "type": "nombre propio",
+      "theme": "personas",
+      "def": "Nombre de la capibara aventurera que viaja y aprende palabras.",
+      "img": "imagenes/capibara-vocabulario/capi-aventurera-poster.png",
+      "emoji": "🦫"
+    },
+
+    {
+      "w": "tarjeta",
+      "level": 2,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Documento pequeño que se muestra para embarcar en el avión.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-04.jpg",
+      "emoji": "🎫"
+    },
+    {
+      "w": "auxiliar",
+      "level": 2,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Persona que ayuda a los pasajeros dentro del avión.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-10.jpg",
+      "emoji": "🧑‍✈️"
+    },
+    {
+      "w": "control",
+      "level": 2,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Lugar del aeropuerto donde se revisan los equipajes y las personas.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-12.jpg",
+      "emoji": "🛂"
+    },
+    {
+      "w": "botella",
+      "level": 2,
+      "type": "nombre",
+      "theme": "camping",
+      "def": "Recipiente con cuello estrecho que sirve para guardar agua u otros líquidos.",
+      "img": "imagenes/capibara-vocabulario/camping-10.jpg",
+      "emoji": "💧"
+    },
+    {
+      "w": "cuerda",
+      "level": 2,
+      "type": "nombre",
+      "theme": "camping",
+      "def": "Cordón grueso y resistente que sirve para atar o sujetar.",
+      "img": "imagenes/capibara-vocabulario/camping-17.jpg",
+      "emoji": "🪢"
+    },
+    {
+      "w": "cartel",
+      "level": 2,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Lámina con letras o dibujos que se coloca en la pared para informar.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-16.jpg",
+      "emoji": "📋"
+    },
+    {
+      "w": "zapatos",
+      "level": 2,
+      "type": "nombre",
+      "theme": "compras",
+      "def": "Calzado que cubre el pie y se usa para caminar.",
+      "img": "imagenes/capibara-vocabulario/centro-comercial-09.jpg",
+      "emoji": "👟"
+    },
+    {
+      "w": "entrada",
+      "level": 2,
+      "type": "nombre",
+      "theme": "compras",
+      "def": "Lugar por donde se entra a un edificio o recinto.",
+      "img": "imagenes/capibara-vocabulario/centro-comercial-14.jpg",
+      "emoji": "🚪"
+    },
+    {
+      "w": "estadio",
+      "level": 2,
+      "type": "nombre",
+      "theme": "deporte",
+      "def": "Recinto grande con gradas donde se celebran partidos y espectáculos.",
+      "img": "imagenes/capibara-vocabulario/bernabeu-01.jpg",
+      "emoji": "🏟️"
+    },
+    {
+      "w": "camiseta",
+      "level": 2,
+      "type": "nombre",
+      "theme": "deporte",
+      "def": "Prenda de ropa que cubre el torso y tiene mangas cortas.",
+      "img": "imagenes/capibara-vocabulario/bernabeu-07.jpg",
+      "emoji": "👕"
+    },
+    {
+      "w": "bufanda",
+      "level": 2,
+      "type": "nombre",
+      "theme": "deporte",
+      "def": "Prenda larga que se enrolla al cuello para abrigarse.",
+      "img": "imagenes/capibara-vocabulario/bernabeu-08.jpg",
+      "emoji": "🧣"
+    },
+    {
+      "w": "portero",
+      "level": 2,
+      "type": "nombre",
+      "theme": "deporte",
+      "def": "Jugador que defiende la meta del equipo.",
+      "img": "imagenes/capibara-vocabulario/bernabeu-11.jpg",
+      "emoji": "🧤"
+    },
+    {
+      "w": "trofeo",
+      "level": 2,
+      "type": "nombre",
+      "theme": "deporte",
+      "def": "Objeto que se entrega como premio a un campeón.",
+      "img": "imagenes/capibara-vocabulario/bernabeu-19.jpg",
+      "emoji": "🏆"
+    },
+    {
+      "w": "atracción",
+      "level": 2,
+      "type": "nombre",
+      "theme": "parque",
+      "def": "Juego mecánico de un parque de diversiones.",
+      "img": "imagenes/capibara-vocabulario/parque-atracciones-05.jpg",
+      "emoji": "🎢"
+    },
+    {
+      "w": "operador",
+      "level": 2,
+      "type": "nombre",
+      "theme": "parque",
+      "def": "Persona que pone en marcha y controla un juego mecánico.",
+      "img": "imagenes/capibara-vocabulario/parque-atracciones-08.jpg",
+      "emoji": "🎛️"
+    },
+    {
+      "w": "algodón",
+      "level": 2,
+      "type": "nombre",
+      "theme": "parque",
+      "def": "Dulce esponjoso y rosa que se hace con azúcar.",
+      "img": "imagenes/capibara-vocabulario/parque-atracciones-10.jpg",
+      "emoji": "🍭"
+    },
+    {
+      "w": "desfile",
+      "level": 2,
+      "type": "nombre",
+      "theme": "parque",
+      "def": "Grupo de personas o carrozas que recorren un lugar en orden.",
+      "img": "imagenes/capibara-vocabulario/parque-atracciones-15.jpg",
+      "emoji": "🎉"
+    },
+    {
+      "w": "mascota",
+      "level": 2,
+      "type": "nombre",
+      "theme": "parque",
+      "def": "Animal o personaje que acompaña y da suerte a un equipo.",
+      "img": "imagenes/capibara-vocabulario/parque-atracciones-16.jpg",
+      "emoji": "🐾"
+    },
+    {
+      "w": "recuerdo",
+      "level": 2,
+      "type": "nombre",
+      "theme": "parque",
+      "def": "Objeto que se compra para recordar un lugar o un viaje.",
+      "img": "imagenes/capibara-vocabulario/parque-atracciones-17.jpg",
+      "emoji": "🎁"
+    },
+    {
+      "w": "protector",
+      "level": 2,
+      "type": "nombre",
+      "theme": "playa",
+      "def": "Crema que protege la piel del sol.",
+      "img": "imagenes/capibara-vocabulario/playa-12.jpg",
+      "emoji": "🧴"
+    },
+    {
+      "w": "gaviota",
+      "level": 2,
+      "type": "nombre",
+      "theme": "playa",
+      "def": "Ave blanca y gris que vive cerca del mar.",
+      "img": "imagenes/capibara-vocabulario/playa-15.jpg",
+      "emoji": "🐦"
+    },
+    {
+      "w": "cangrejo",
+      "level": 2,
+      "type": "nombre",
+      "theme": "playa",
+      "def": "Animal con caparazón y pinzas que camina de lado.",
+      "img": "imagenes/capibara-vocabulario/playa-16.jpg",
+      "emoji": "🦀"
+    },
+    {
+      "w": "castillo",
+      "level": 2,
+      "type": "nombre",
+      "theme": "playa",
+      "def": "Construcción de arena con torres que se hace en la playa.",
+      "img": "imagenes/capibara-vocabulario/playa-17.jpg",
+      "emoji": "🏰"
+    },
+    {
+      "w": "pelota",
+      "level": 2,
+      "type": "nombre",
+      "theme": "playa",
+      "def": "Esfera que se usa para jugar y lanzar.",
+      "img": "imagenes/capibara-vocabulario/playa-18.jpg",
+      "emoji": "⚽"
+    },
+    {
+      "w": "montaña",
+      "level": 2,
+      "type": "nombre",
+      "theme": "naturaleza",
+      "def": "Gran elevación natural del terreno.",
+      "img": "imagenes/capibara-vocabulario/montana-01.jpg",
+      "emoji": "⛰️"
+    },
+    {
+      "w": "colina",
+      "level": 2,
+      "type": "nombre",
+      "theme": "naturaleza",
+      "def": "Elevación pequeña y suave del terreno.",
+      "img": "imagenes/capibara-vocabulario/montana-02.jpg",
+      "emoji": "🌄"
+    },
+    {
+      "w": "bastón",
+      "level": 2,
+      "type": "nombre",
+      "theme": "naturaleza",
+      "def": "Palo largo que sirve para apoyarse al caminar.",
+      "img": "imagenes/capibara-vocabulario/montana-06.jpg",
+      "emoji": "🦯"
+    },
+    {
+      "w": "ladera",
+      "level": 2,
+      "type": "nombre",
+      "theme": "naturaleza",
+      "def": "Parte inclinada de una montaña o colina.",
+      "img": "imagenes/completa-palabras/ladera.jpg",
+      "emoji": "🏔️",
+      "credit": "Foto: Neillwphoto · Flickr · CC BY-SA 2.0"
+    },
+    {
+      "w": "escribir",
+      "level": 2,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Representar palabras con letras.",
+      "img": null,
+      "emoji": "✏️"
+    },
+    {
+      "w": "leer",
+      "level": 2,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Comprender las palabras escritas.",
+      "img": null,
+      "emoji": "📖"
+    },
+    {
+      "w": "dibujar",
+      "level": 2,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Hacer figuras con lápiz o rotulador.",
+      "img": null,
+      "emoji": "🖍️"
+    },
+    {
+      "w": "escuchar",
+      "level": 2,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Prestar atención a los sonidos.",
+      "img": null,
+      "emoji": "🎧"
+    },
+    {
+      "w": "florecer",
+      "level": 2,
+      "type": "verbo",
+      "theme": "naturaleza",
+      "def": "Abrir las flores de una planta.",
+      "img": "imagenes/abecedario/f-flor.jpg",
+      "emoji": "🌸",
+      "credit": "Foto: Sam Oth · Wikimedia Commons · CC BY-SA 2.5"
+    },
+    {
+      "w": "cuidar",
+      "level": 2,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Atender y proteger a alguien o algo.",
+      "img": null,
+      "emoji": "🪴"
+    },
+    {
+      "w": "viajar",
+      "level": 2,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Ir de un lugar a otro, a menudo lejos.",
+      "img": null,
+      "emoji": "🧳"
+    },
+    {
+      "w": "descubrir",
+      "level": 2,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Encontrar algo que no se conocía.",
+      "img": null,
+      "emoji": "🔍"
+    },
+    {
+      "w": "sonreír",
+      "level": 2,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Mostrar alegría con la boca y los ojos.",
+      "img": null,
+      "emoji": "😊"
+    },
+    {
+      "w": "saludar",
+      "level": 2,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Dar la bienvenida con palabras o un gesto.",
+      "img": null,
+      "emoji": "👋"
+    },
+    {
+      "w": "Sakura",
+      "level": 2,
+      "type": "nombre propio",
+      "theme": "personas",
+      "def": "Nombre de la ninja de pelo rosa.",
+      "img": "imagenes/que-hora-es/sakura-day.jpg",
+      "emoji": "🌸"
+    },
+    {
+      "w": "Kakashi",
+      "level": 2,
+      "type": "nombre propio",
+      "theme": "personas",
+      "def": "Nombre del ninja maestro de pelo plateado.",
+      "img": "imagenes/que-hora-es/kakashi-body.png",
+      "emoji": "🥷"
+    },
+
+    {
+      "w": "botiquín",
+      "level": 3,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Caja con medicinas y vendas para curar pequeñas heridas.",
+      "img": "imagenes/capibara-vocabulario/camping-20.jpg",
+      "emoji": "🧰"
+    },
+    {
+      "w": "terminal",
+      "level": 3,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Parte del aeropuerto donde llegan y salen los pasajeros.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-17.jpg",
+      "emoji": "🛫"
+    },
+    {
+      "w": "enfermera",
+      "level": 3,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Persona que cuida y atiende a los enfermos.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-02.jpg",
+      "emoji": "👩‍⚕️"
+    },
+    {
+      "w": "hospital",
+      "level": 3,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Edificio donde se atiende y cura a los enfermos.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-03.jpg",
+      "emoji": "🏥"
+    },
+    {
+      "w": "consulta",
+      "level": 3,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Habitación donde el médico atiende a sus pacientes.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-08.jpg",
+      "emoji": "🩺"
+    },
+    {
+      "w": "mecánico",
+      "level": 3,
+      "type": "nombre",
+      "theme": "coches",
+      "def": "Persona que arregla coches y máquinas.",
+      "img": "imagenes/capibara-vocabulario/taller-coche-01.jpg",
+      "emoji": "🔧"
+    },
+    {
+      "w": "elevador",
+      "level": 3,
+      "type": "nombre",
+      "theme": "coches",
+      "def": "Máquina que sube y baja coches en un taller.",
+      "img": "imagenes/capibara-vocabulario/taller-coche-20.jpg",
+      "emoji": "⬆️"
+    },
+    {
+      "w": "escalera",
+      "level": 3,
+      "type": "nombre",
+      "theme": "compras",
+      "def": "Serie de escalones que sirve para subir o bajar.",
+      "img": "imagenes/capibara-vocabulario/centro-comercial-03.jpg",
+      "emoji": "🪜"
+    },
+    {
+      "w": "vigilante",
+      "level": 3,
+      "type": "nombre",
+      "theme": "compras",
+      "def": "Persona que cuida y protege un lugar.",
+      "img": "imagenes/capibara-vocabulario/centro-comercial-20.jpg",
+      "emoji": "💂"
+    },
+    {
+      "w": "banderín",
+      "level": 3,
+      "type": "nombre",
+      "theme": "deporte",
+      "def": "Bandera pequeña que se coloca en una esquina del campo.",
+      "img": "imagenes/capibara-vocabulario/bernabeu-20.jpg",
+      "emoji": "🚩"
+    },
+    {
+      "w": "glaciar",
+      "level": 3,
+      "type": "nombre",
+      "theme": "naturaleza",
+      "def": "Gran masa de hielo que se mueve lentamente por una montaña.",
+      "img": "imagenes/capibara-vocabulario/montana-17.jpg",
+      "emoji": "🧊"
+    },
+    {
+      "w": "sendero",
+      "level": 3,
+      "type": "nombre",
+      "theme": "naturaleza",
+      "def": "Camino estrecho que se hace al caminar por el campo.",
+      "img": "imagenes/capibara-vocabulario/montana-04.jpg",
+      "emoji": "🥾"
+    },
+    {
+      "w": "cascada",
+      "level": 3,
+      "type": "nombre",
+      "theme": "naturaleza",
+      "def": "Agua que cae desde una altura.",
+      "img": "imagenes/capibara-vocabulario/montana-11.jpg",
+      "emoji": "💦"
+    },
+    {
+      "w": "marmota",
+      "level": 3,
+      "type": "nombre",
+      "theme": "naturaleza",
+      "def": "Animal roedor que vive en las montañas y hiberna.",
+      "img": "imagenes/capibara-vocabulario/montana-15.jpg",
+      "emoji": "🐿️"
+    },
+    {
+      "w": "refugio",
+      "level": 3,
+      "type": "nombre",
+      "theme": "naturaleza",
+      "def": "Lugar protegido donde se puede descansar o guarecerse.",
+      "img": "imagenes/capibara-vocabulario/montana-18.jpg",
+      "emoji": "🏠"
+    },
+    {
+      "w": "chanclas",
+      "level": 3,
+      "type": "nombre",
+      "theme": "playa",
+      "def": "Calzado ligero con una tira que se pone en la playa.",
+      "img": "imagenes/capibara-vocabulario/playa-19.jpg",
+      "emoji": "🩴"
+    },
+    {
+      "w": "bañador",
+      "level": 3,
+      "type": "nombre",
+      "theme": "playa",
+      "def": "Prenda de ropa que se usa para bañarse en el agua.",
+      "img": "imagenes/capibara-vocabulario/playa-09.jpg",
+      "emoji": "🩱"
+    },
+    {
+      "w": "taquilla",
+      "level": 3,
+      "type": "nombre",
+      "theme": "parque",
+      "def": "Ventanilla donde se compran las entradas.",
+      "img": "imagenes/capibara-vocabulario/parque-atracciones-06.jpg",
+      "emoji": "🎟️"
+    },
+    {
+      "w": "portería",
+      "level": 3,
+      "type": "nombre",
+      "theme": "deporte",
+      "def": "Marco con red donde se marca el gol.",
+      "img": "imagenes/capibara-vocabulario/bernabeu-03.jpg",
+      "emoji": "🥅"
+    },
+    {
+      "w": "marcador",
+      "level": 3,
+      "type": "nombre",
+      "theme": "deporte",
+      "def": "Tablero que muestra el resultado de un partido.",
+      "img": "imagenes/capibara-vocabulario/bernabeu-14.jpg",
+      "emoji": "📊"
+    },
+    {
+      "w": "probador",
+      "level": 3,
+      "type": "nombre",
+      "theme": "compras",
+      "def": "Habitación donde se prueba la ropa antes de comprarla.",
+      "img": "imagenes/capibara-vocabulario/centro-comercial-19.jpg",
+      "emoji": "👗"
+    },
+    {
+      "w": "ascensor",
+      "level": 3,
+      "type": "nombre",
+      "theme": "compras",
+      "def": "Máquina que sube y baja personas entre pisos.",
+      "img": "imagenes/capibara-vocabulario/centro-comercial-04.jpg",
+      "emoji": "🛗"
+    },
+    {
+      "w": "librería",
+      "level": 3,
+      "type": "nombre",
+      "theme": "compras",
+      "def": "Tienda donde se venden libros.",
+      "img": "imagenes/capibara-vocabulario/centro-comercial-11.jpg",
+      "emoji": "📚"
+    },
+    {
+      "w": "batería",
+      "level": 3,
+      "type": "nombre",
+      "theme": "coches",
+      "def": "Pieza que guarda energía y sirve para arrancar el coche.",
+      "img": "imagenes/capibara-vocabulario/taller-coche-12.jpg",
+      "emoji": "🔋"
+    },
+    {
+      "w": "martillo",
+      "level": 3,
+      "type": "nombre",
+      "theme": "coches",
+      "def": "Herramienta con un mango y una cabeza pesada para clavar clavos.",
+      "img": "imagenes/capibara-vocabulario/taller-coche-09.jpg",
+      "emoji": "🔨"
+    },
+    {
+      "w": "volante",
+      "level": 3,
+      "type": "nombre",
+      "theme": "coches",
+      "def": "Rueda que se gira para conducir un coche.",
+      "img": "imagenes/capibara-vocabulario/taller-coche-05.jpg",
+      "emoji": "🕹️"
+    },
+    {
+      "w": "maestra",
+      "level": 3,
+      "type": "nombre",
+      "theme": "escuela",
+      "def": "Persona que enseña a los niños en la escuela.",
+      "img": "imagenes/capibara-vocabulario/escuela-14.jpg",
+      "emoji": "👩‍🏫"
+    },
+    {
+      "w": "pupitre",
+      "level": 3,
+      "type": "nombre",
+      "theme": "escuela",
+      "def": "Mesa pequeña con asiento que se usa en la escuela.",
+      "img": "imagenes/capibara-vocabulario/escuela-04.jpg",
+      "emoji": "🪑"
+    },
+    {
+      "w": "escayola",
+      "level": 3,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Venda dura que se pone para inmovilizar un hueso roto.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-18.jpg",
+      "emoji": "🦴"
+    },
+    {
+      "w": "medicina",
+      "level": 3,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Sustancia que sirve para curar o aliviar una enfermedad.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-09.jpg",
+      "emoji": "💊"
+    },
+    {
+      "w": "aduana",
+      "level": 3,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Lugar del aeropuerto donde se revisan los objetos que entran o salen.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-20.jpg",
+      "emoji": "🛃"
+    },
+    {
+      "w": "aceite",
+      "level": 3,
+      "type": "nombre",
+      "theme": "coches",
+      "def": "Líquido que lubrica el motor y lo ayuda a funcionar.",
+      "img": "imagenes/capibara-vocabulario/taller-coche-13.jpg",
+      "emoji": "🛢️"
+    },
+    {
+      "w": "chaleco",
+      "level": 3,
+      "type": "nombre",
+      "theme": "coches",
+      "def": "Prenda sin mangas que se pone sobre la ropa.",
+      "img": "imagenes/capibara-vocabulario/taller-coche-19.jpg",
+      "emoji": "🦺"
+    },
+    {
+      "w": "árbitro",
+      "level": 3,
+      "type": "nombre",
+      "theme": "deporte",
+      "def": "Persona que dirige un partido y hace cumplir las reglas.",
+      "img": "imagenes/capibara-vocabulario/bernabeu-12.jpg",
+      "emoji": "📣"
+    },
+    {
+      "w": "afición",
+      "level": 3,
+      "type": "nombre",
+      "theme": "deporte",
+      "def": "Conjunto de personas que animan a un equipo.",
+      "img": "imagenes/capibara-vocabulario/bernabeu-09.jpg",
+      "emoji": "📣"
+    },
+    {
+      "w": "jugador",
+      "level": 3,
+      "type": "nombre",
+      "theme": "deporte",
+      "def": "Persona que juega en un equipo o deporte.",
+      "img": "imagenes/capibara-vocabulario/bernabeu-10.jpg",
+      "emoji": "⚽"
+    },
+    {
+      "w": "construir",
+      "level": 3,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Hacer algo uniendo piezas.",
+      "img": null,
+      "emoji": "🧱"
+    },
+    {
+      "w": "compartir",
+      "level": 3,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Repartir algo con los demás.",
+      "img": null,
+      "emoji": "🤝"
+    },
+    {
+      "w": "aprender",
+      "level": 3,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Adquirir conocimientos o habilidades.",
+      "img": null,
+      "emoji": "🧠"
+    },
+    {
+      "w": "imaginar",
+      "level": 3,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Crear ideas o imágenes en la mente.",
+      "img": null,
+      "emoji": "💭"
+    },
+    {
+      "w": "esconder",
+      "level": 3,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Poner algo en un lugar donde no se vea.",
+      "img": null,
+      "emoji": "🙈"
+    },
+    {
+      "w": "atrapar",
+      "level": 3,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Coger algo que se mueve.",
+      "img": null,
+      "emoji": "🧤"
+    },
+    {
+      "w": "ordenar",
+      "level": 3,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Colocar las cosas en su sitio.",
+      "img": null,
+      "emoji": "🧸"
+    },
+    {
+      "w": "limpiar",
+      "level": 3,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Quitar la suciedad.",
+      "img": null,
+      "emoji": "🧹"
+    },
+    {
+      "w": "cocinar",
+      "level": 3,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Preparar alimentos con calor.",
+      "img": null,
+      "emoji": "🍳"
+    },
+    {
+      "w": "pasear",
+      "level": 3,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Caminar sin prisa para disfrutar.",
+      "img": null,
+      "emoji": "🚶"
+    },
+    {
+      "w": "trepar",
+      "level": 3,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Subir por un lugar agarrándose.",
+      "img": null,
+      "emoji": "🧗"
+    },
+    {
+      "w": "descansar",
+      "level": 3,
+      "type": "verbo",
+      "theme": "acciones",
+      "def": "Dejar de hacer esfuerzo para recuperar fuerzas.",
+      "img": "imagenes/completa-palabras/descansar.jpg",
+      "emoji": "😴",
+      "credit": "Foto: barbourians · Flickr · CC BY-SA 2.0"
+    },
+    {
+      "w": "Cristiano",
+      "level": 3,
+      "type": "nombre propio",
+      "theme": "personas",
+      "def": "Nombre del futbolista portugués de la camiseta número 7.",
+      "img": "imagenes/ronaldo-avatar-8bit.png",
+      "emoji": "⚽"
+    },
+    {
+      "w": "Gaara",
+      "level": 3,
+      "type": "nombre propio",
+      "theme": "personas",
+      "def": "Nombre del ninja que controla la arena.",
+      "img": "imagenes/gaara-kunai.png",
+      "emoji": "🏜️"
+    },
+
+    {
+      "w": "estantería",
+      "level": 4,
+      "type": "nombre",
+      "theme": "compras",
+      "def": "Mueble con tablas donde se colocan libros u objetos.",
+      "img": "imagenes/capibara-vocabulario/supermercado-20.jpg",
+      "emoji": "🗄️"
+    },
+    {
+      "w": "prismáticos",
+      "level": 4,
+      "type": "nombre",
+      "theme": "camping",
+      "def": "Instrumento con dos lentes que sirve para ver de lejos.",
+      "img": "imagenes/capibara-vocabulario/camping-09.jpg",
+      "emoji": "🔭"
+    },
+    {
+      "w": "chubasquero",
+      "level": 4,
+      "type": "nombre",
+      "theme": "camping",
+      "def": "Prenda impermeable que protege de la lluvia.",
+      "img": "imagenes/capibara-vocabulario/camping-12.jpg",
+      "emoji": "🧥"
+    },
+    {
+      "w": "campamento",
+      "level": 4,
+      "type": "nombre",
+      "theme": "camping",
+      "def": "Lugar al aire libre donde se instalan tiendas para dormir.",
+      "img": "imagenes/capibara-vocabulario/camping-15.jpg",
+      "emoji": "⛺"
+    },
+    {
+      "w": "aeropuerto",
+      "level": 4,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Lugar donde despegan y aterrizan los aviones.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-02.jpg",
+      "emoji": "🛫"
+    },
+    {
+      "w": "pasaporte",
+      "level": 4,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Documento que permite viajar a otro país.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-03.jpg",
+      "emoji": "🛂"
+    },
+    {
+      "w": "ventanilla",
+      "level": 4,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Abertura pequeña con cristal en un avión o un coche.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-16.jpg",
+      "emoji": "🪟"
+    },
+    {
+      "w": "estetoscopio",
+      "level": 4,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Instrumento que usa el médico para escuchar el corazón.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-04.jpg",
+      "emoji": "🩺"
+    },
+    {
+      "w": "termómetro",
+      "level": 4,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Instrumento que sirve para medir la temperatura.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-06.jpg",
+      "emoji": "🌡️"
+    },
+    {
+      "w": "tensiómetro",
+      "level": 4,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Aparato que mide la presión de la sangre.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-19.jpg",
+      "emoji": "🩸"
+    },
+    {
+      "w": "mascarilla",
+      "level": 4,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Prenda que cubre la nariz y la boca.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-13.jpg",
+      "emoji": "😷"
+    },
+    {
+      "w": "radiografía",
+      "level": 4,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Imagen de los huesos que se obtiene con rayos X.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-17.jpg",
+      "emoji": "🦴"
+    },
+    {
+      "w": "ambulancia",
+      "level": 4,
+      "type": "nombre",
+      "theme": "salud",
+      "def": "Vehículo que lleva a los enfermos al hospital.",
+      "img": "imagenes/capibara-vocabulario/medico-hospital-20.jpg",
+      "emoji": "🚑"
+    },
+    {
+      "w": "biblioteca",
+      "level": 4,
+      "type": "nombre",
+      "theme": "escuela",
+      "def": "Lugar donde se guardan y se prestan libros.",
+      "img": "imagenes/capibara-vocabulario/escuela-18.jpg",
+      "emoji": "📚"
+    },
+    {
+      "w": "ordenador",
+      "level": 4,
+      "type": "nombre",
+      "theme": "escuela",
+      "def": "Máquina que sirve para escribir, buscar información y jugar.",
+      "img": "imagenes/capibara-vocabulario/escuela-20.jpg",
+      "emoji": "💻"
+    },
+    {
+      "w": "pegamento",
+      "level": 4,
+      "type": "nombre",
+      "theme": "escuela",
+      "def": "Sustancia que sirve para unir cosas.",
+      "img": "imagenes/capibara-vocabulario/escuela-09.jpg",
+      "emoji": "🧴"
+    },
+    {
+      "w": "fiambrera",
+      "level": 4,
+      "type": "nombre",
+      "theme": "escuela",
+      "def": "Recipiente que sirve para llevar la comida.",
+      "img": "imagenes/capibara-vocabulario/escuela-17.jpg",
+      "emoji": "🍱"
+    },
+    {
+      "w": "neumático",
+      "level": 4,
+      "type": "nombre",
+      "theme": "coches",
+      "def": "Pieza redonda de goma que rodea la rueda.",
+      "img": "imagenes/capibara-vocabulario/taller-coche-04.jpg",
+      "emoji": "🛞"
+    },
+    {
+      "w": "escaparate",
+      "level": 4,
+      "type": "nombre",
+      "theme": "compras",
+      "def": "Vitrina de una tienda donde se muestran los productos.",
+      "img": "imagenes/capibara-vocabulario/centro-comercial-07.jpg",
+      "emoji": "🪟"
+    },
+    {
+      "w": "juguetería",
+      "level": 4,
+      "type": "nombre",
+      "theme": "compras",
+      "def": "Tienda donde se venden juguetes.",
+      "img": "imagenes/capibara-vocabulario/centro-comercial-10.jpg",
+      "emoji": "🧸"
+    },
+    {
+      "w": "aparcamiento",
+      "level": 4,
+      "type": "nombre",
+      "theme": "compras",
+      "def": "Lugar donde se dejan los coches.",
+      "img": "imagenes/capibara-vocabulario/centro-comercial-13.jpg",
+      "emoji": "🅿️"
+    },
+    {
+      "w": "torniquete",
+      "level": 4,
+      "type": "nombre",
+      "theme": "deporte",
+      "def": "Puerta giratoria que deja pasar a una persona cada vez.",
+      "img": "imagenes/capibara-vocabulario/bernabeu-16.jpg",
+      "emoji": "🚪"
+    },
+    {
+      "w": "socorrista",
+      "level": 4,
+      "type": "nombre",
+      "theme": "playa",
+      "def": "Persona que vigila y ayuda a los bañistas.",
+      "img": "imagenes/capibara-vocabulario/playa-13.jpg",
+      "emoji": "🛟"
+    },
+    {
+      "w": "sombrilla",
+      "level": 4,
+      "type": "nombre",
+      "theme": "playa",
+      "def": "Toldo portátil que protege del sol en la playa.",
+      "img": "imagenes/capibara-vocabulario/playa-08.jpg",
+      "emoji": "⛱️"
+    },
+    {
+      "w": "carrusel",
+      "level": 4,
+      "type": "nombre",
+      "theme": "parque",
+      "def": "Atracción con caballos o figuras que giran.",
+      "img": "imagenes/capibara-vocabulario/parque-atracciones-03.jpg",
+      "emoji": "🎠"
+    },
+    {
+      "w": "palomitas",
+      "level": 4,
+      "type": "nombre",
+      "theme": "parque",
+      "def": "Maíz tostado que se come en el cine.",
+      "img": "imagenes/capibara-vocabulario/parque-atracciones-09.jpg",
+      "emoji": "🍿"
+    },
+    {
+      "w": "repelente",
+      "level": 4,
+      "type": "nombre",
+      "theme": "camping",
+      "def": "Sustancia que aleja a los insectos.",
+      "img": "imagenes/capibara-vocabulario/camping-19.jpg",
+      "emoji": "🦟"
+    },
+    {
+      "w": "etiqueta",
+      "level": 4,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Papel pequeño con información que se pega a un equipaje.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-19.jpg",
+      "emoji": "🏷️"
+    },
+    {
+      "w": "recogida",
+      "level": 4,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Lugar donde se recogen las maletas al llegar.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-18.jpg",
+      "emoji": "🧳"
+    },
+    {
+      "w": "cinturón",
+      "level": 4,
+      "type": "nombre",
+      "theme": "viajes",
+      "def": "Correa que sujeta a la persona al asiento.",
+      "img": "imagenes/capibara-vocabulario/aeropuerto-15.jpg",
+      "emoji": "🔗"
+    }
+  ]
+}

@@ -1753,3 +1753,30 @@ El usuario aporta `modric_anverso_diamante.png` y `modric_reverso_estilo_diamant
 - QA `tests/validar-datos.html`: la regla 8 pasa a 4 dorsales (07, 9, 7 y 04), la 9 a 3 pares anverso+reverso y se actualiza el texto de la 10. Resultado **11/11 PASS**.
 - Verificado en local: carta 04 con el anverso 752×1008 a 320×429 CSS, giro con el reverso, altura del escenario 429 px y 0 errores de consola.
 - Publicado y verificado en GitHub Pages.
+
+## «Completa palabras»: 160 palabras con pistas y estrellas (02/12/2026)
+
+Sustituye el juego básico de completar una letra de `mi-escritura.html` por una actividad de 160 palabras con pista visual, definición adaptada de la RAE y cuatro niveles. Se conservan «Trazar letras» y «Ordena letras» y el hub de Escritura.
+
+### Banco de palabras
+
+- `peques/data/completa-palabras.json`: 160 entradas (40 fáciles, 40 normales, 50 difíciles y 30 élite), sin duplicados, de 4 a 12 letras, todas con `def`, `type`, `theme` y pista (`img` o `emoji`).
+- Tipos: 124 nombres comunes, 28 verbos y 8 nombres propios (Mireia, Sofía, Naruto, Capi, Sakura, Kakashi, Cristiano y Gaara). Temas: comida, naturaleza, compras, camping, viajes, salud, escuela, coches, deporte, parque, playa, acciones y personas.
+- 123 nombres usan las 200 fotos de `imagenes/capibara-vocabulario/`; los verbos usan emoji grande; los nombres propios usan retratos del proyecto (`mireia.png`, `sofia.png`, `que-hora-es/naruto-hi.jpg`, `capibara-vocabulario/capi-aventurera-poster.png`, `que-hora-es/sakura-day.jpg`, `que-hora-es/kakashi-body.png`, `ronaldo-avatar-8bit.png`, `gaara-kunai.png`).
+- Cuatro fotos nuevas en `imagenes/completa-palabras/`: `valle.jpg` (BIPROJYOTI, Wikimedia Commons, CC BY-SA 4.0), `ladera.jpg` (Neillwphoto, Flickr, CC BY-SA 2.0), `descansar.jpg` (barbourians, Flickr, CC BY-SA 2.0); «florecer» reutiliza `abecedario/f-flor.jpg` (Sam Oth, Wikimedia Commons, CC BY-SA 2.5). Las tres nuevas se reescalaron a un máximo de 900 px y JPEG q82 con `System.Drawing`.
+- Validación: 160 total, 40/40/50/30, 0 duplicadas, máximo 12 letras, 0 definiciones ausentes, 0 pistas ausentes y las 134 imágenes únicas responden 200 en local. El mapeo foto↔palabra se comprobó contra `capibara-vocabulario.json`: 94 coincidencias exactas y 28 variantes válidas (p. ej. «botella de agua» → botella), 0 incorrectas.
+
+### Mecánica
+
+- Cada partida elige 10 palabras al azar del nivel. El uso se guarda por perfil en `completaPalabrasUsageV1_<perfil>`; una palabra no se usa más de 2 veces y, cuando quedan menos de 10 disponibles, se reinicia el contador del nivel.
+- Máscaras: fácil oculta 1–2 letras (72,9 % visible de media); normal ≥60 % visible (68 %); difícil ≥50 % (53,4 %); élite ≈40 % (40,5 %). Nunca se oculta la primera letra ni se ocultan todas.
+- El niño toca las letras del banco en orden. Las letras acertadas se fijan; un fallo sacude la palabra y no resta vidas. «Saltar palabra» revela la solución y no suma para la estrella.
+- Estrellas con las reglas de Naruto: oro con 10 aciertos (9 en difícil y élite), plata con 8+, bronce con 6+. Una estrella por partida terminada en el área `escritura` de `MiProgreso`; el resultado muestra ORO/PLATA/BRONCE/SIN ESTRELLA y confeti solo con oro y sin `prefers-reduced-motion`.
+- Pantallas: hub de Escritura → selector de 4 niveles → 10 palabras → resultado, con «Jugar otra vez», «Cambiar nivel» y «Volver a los juegos».
+
+### Verificación
+
+- Navegador local (`?profile=guest`): partida completa de fácil (9/10 → plata), élite 10/10 → oro, fallo de letra sin sumar, saltar palabra, repetición de partida, contador de uso máximo 2, estrellas persistidas y 0 errores de consola.
+- Responsive medido a 390×844 y 320×720 con Chrome headless y `Emulation.setDeviceMetricsOverride`: `scrollWidth === clientWidth` (sin desbordamiento), slots y banco de letras dentro del ancho, palabras de 12 letras con salto de línea. Capturas en `qa/shots/completa-palabras/`.
+- Se redujo la altura de la pista a 170–210 px en ≤520 px para acercar las casillas al pliegue. El chip vacío del selector pasa a «10 palabras por partida».
+- Pendiente: publicar en `main` y verificar en GitHub Pages.

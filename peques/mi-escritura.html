@@ -8,48 +8,818 @@
 <script src="exit-confirm.js" defer></script>
 <style>
 *{box-sizing:border-box}
-:root{font-family:"Trebuchet MS",system-ui,sans-serif;color:#18365e;background:#eaf7ff}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 5%,#fff 0,transparent 42%),linear-gradient(145deg,#fff3e1,#f7f0ff 55%,#e8f7ff);padding:clamp(14px,4vw,42px)}
+:root{
+  font-family:"Trebuchet MS",system-ui,sans-serif;
+  color:#18365e;
+  background:#eaf7ff;
+  --ink:#18365e;
+  --muted:#5a7189;
+  --cream:#fffaf1;
+  --line:#d8e9f8;
+  --orange:#a85224;
+  --blue:#24558d;
+  --green:#2f9e63;
+  --purple:#8b4bd6;
+  --shadow:0 12px 30px #23456b1a;
+  --shadow-strong:0 18px 44px #23456b26;
+}
+[hidden]{display:none!important}
+body{
+  margin:0;min-height:100vh;padding:clamp(12px,3.5vw,38px);
+  background:
+    radial-gradient(ellipse at 12% 0%,#fff7d9 0,transparent 38%),
+    radial-gradient(ellipse at 88% 8%,#ffe4f0 0,transparent 34%),
+    linear-gradient(150deg,#fff9ee,#eef7ff 55%,#f4ecff);
+}
 button,input{font:inherit;touch-action:manipulation}
-button{cursor:pointer}.wrap{width:min(100%,920px);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(18px,4vw,32px)}
-.back{border:2px solid #b9d9f5;border-radius:999px;background:#fff;color:#24558d;padding:10px 16px;font-weight:800;box-shadow:0 4px 12px #24558d18}.scores{display:flex;align-items:center;gap:7px}.score{display:flex;align-items:center;gap:5px;border:2px solid;border-radius:999px;background:#fff;padding:8px 11px;font-weight:900;white-space:nowrap;box-shadow:0 4px 12px #24558d12}.score .star{font-size:1.25rem;line-height:1}.score.gold{border-color:#ffd967;background:#fff9df;color:#735515}.score.silver{border-color:#c4d3e2;background:#f5f9ff;color:#52677c}.score.bronze{border-color:#d9a27c;background:#fff3eb;color:#86502d}
-h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1;margin:0;color:#a85224;text-shadow:0 2px #fff}.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:15px;margin-top:clamp(18px,3vw,28px)}.module{min-height:215px;text-align:center;padding:26px 18px;border:3px solid #fff;border-radius:24px;background:linear-gradient(145deg,#fff,#e7f4ff);box-shadow:0 9px 23px #23456b18;color:#193e69;transition:transform .16s,box-shadow .16s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.module:hover,.module:focus-visible{transform:translateY(-3px);box-shadow:0 14px 27px #23456b26;outline:3px solid #5aa9ee;outline-offset:2px}.module:nth-child(1){background:linear-gradient(145deg,#fff8d9,#ffe9a5)}.module:nth-child(2){background:linear-gradient(145deg,#e9fff0,#c9f0d5)}.module:nth-child(3){background:linear-gradient(145deg,#f2ebff,#dcd0ff)}.emoji{display:block;font-size:clamp(3.4rem,8vw,5rem);line-height:1}.module strong{display:block;font-size:clamp(1.35rem,3vw,1.8rem)}
-.play{display:none;margin-top:22px;padding:clamp(18px,4vw,30px);border:3px solid #fff;border-radius:28px;background:#ffffffdf;box-shadow:0 10px 28px #23456b18}.play.active{display:block}.play h2{font-size:clamp(1.3rem,4vw,1.8rem);margin:0}.hint{color:#526c89}.prompt{max-width:680px;margin:20px auto;padding:clamp(18px,4vw,32px);border-radius:24px;background:linear-gradient(145deg,#fff7e8,#e7f3ff);text-align:center;color:#654431}.word{font-size:clamp(2.8rem,11vw,5rem);font-weight:1000;line-height:1.05;letter-spacing:.08em}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:540px;margin:18px auto}.answer{min-height:68px;border:3px solid #d8e9f8;border-radius:18px;background:#fff;color:#1c4c83;font-size:clamp(1.3rem,5vw,2rem);font-weight:900}.answer:hover,.answer:focus-visible{border-color:#4798e3;outline:3px solid #4798e355}.feedback{text-align:center;font-size:1.15rem;font-weight:900;min-height:34px;margin:20px 0 8px}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}.action{border:0;border-radius:999px;padding:11px 18px;background:#a8582d;color:#fff;font-weight:900}.action.alt{background:#edf4fb;color:#31577e}.action:disabled{opacity:.5;cursor:default}.letters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:16px auto}.letter{width:52px;height:58px;border:2px solid #efc88e;border-radius:13px;background:#fff;color:#6f3e22;font-size:1.6rem;font-weight:1000}.trace{display:block;width:min(100%,520px);height:190px;margin:16px auto;border:3px dashed #ddbb90;border-radius:18px;background:repeating-linear-gradient(to bottom,#fff 0 60px,#f0e2cf 61px 63px);touch-action:none;cursor:crosshair}.foot{text-align:center;color:#617790;font-size:.85rem;margin-top:24px}
-@media(max-width:520px){.top{align-items:flex-start;gap:7px}.back{padding:9px 10px;font-size:.9rem}.scores{gap:4px}.score{padding:7px 8px;gap:3px;font-size:.85rem}.score .star{font-size:1rem}.module{min-height:170px}.answers{gap:8px}.answer{min-height:58px}}
-.resource-box{margin:26px 0 8px}.resource-box h2{font-size:1.15rem;color:#31577e;margin:0 0 10px}.resource-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.resource-link{display:flex;align-items:center;gap:12px;padding:13px 16px;border:2px solid #d8e9f8;border-radius:18px;background:#ffffffd9;color:#24558d;text-decoration:none;font-weight:800;box-shadow:0 4px 12px #23456b10}.resource-link:hover,.resource-link:focus-visible{border-color:#4798e3;outline:3px solid #4798e355}.resource-link span:first-child{font-size:1.8rem}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #2f7fd1;outline-offset:3px}
+.wrap{width:min(100%,1040px);margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(14px,3vw,26px);flex-wrap:wrap}
+.back{border:2px solid #b9d9f5;border-radius:999px;background:#fff;color:#24558d;padding:10px 16px;font-weight:800;box-shadow:0 4px 12px #24558d18}
+.back:hover{background:#f4faff}
+.scores{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:5px;border:2px solid;border-radius:999px;background:#fff;padding:8px 11px;font-weight:900;white-space:nowrap;box-shadow:0 4px 12px #24558d12}
+.score .star{font-size:1.25rem;line-height:1}
+.score.gold{border-color:#ffd967;background:#fff9df;color:#735515}
+.score.silver{border-color:#c4d3e2;background:#f5f9ff;color:#52677c}
+.score.bronze{border-color:#d9a27c;background:#fff3eb;color:#86502d}
+h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1;margin:0;color:#a85224;text-shadow:0 2px #fff}
+.subtitle{margin:10px 0 0;color:#5d6f86;font-size:clamp(1rem,2.6vw,1.2rem);font-weight:700;max-width:720px}
+.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:15px;margin-top:clamp(18px,3vw,28px)}
+.module{min-height:230px;text-align:center;padding:24px 18px;border:3px solid #fff;border-radius:26px;background:linear-gradient(145deg,#fff,#e7f4ff);box-shadow:var(--shadow);color:#193e69;transition:transform .16s,box-shadow .16s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
+.module:hover,.module:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow-strong)}
+.module:nth-child(1){background:linear-gradient(145deg,#fff8d9,#ffe9a5)}
+.module:nth-child(2){background:linear-gradient(145deg,#e9fff0,#c9f0d5)}
+.module:nth-child(3){background:linear-gradient(145deg,#f2ebff,#dcd0ff)}
+.module.featured{background:linear-gradient(145deg,#fff,#dff3ff 55%,#e8ffe9)}
+.module .emoji{display:block;font-size:clamp(3.2rem,8vw,4.8rem);line-height:1}
+.module strong{display:block;font-size:clamp(1.3rem,3vw,1.7rem)}
+.module small{color:#526c89;font-weight:700;line-height:1.35;max-width:220px}
+.module .badge{position:absolute;top:12px;right:12px;border-radius:999px;background:#18365e;color:#fff;padding:5px 10px;font-size:.72rem;font-weight:900;letter-spacing:.03em}
+.module .go{margin-top:4px;border-radius:999px;background:#18365e;color:#fff;padding:7px 14px;font-size:.85rem;font-weight:900}
+.play{margin-top:22px;padding:clamp(18px,4vw,30px);border:3px solid #fff;border-radius:28px;background:#ffffffdf;box-shadow:var(--shadow)}
+.play h2{font-size:clamp(1.3rem,4vw,1.8rem);margin:0}
+.hint{color:#526c89}
+.prompt{max-width:700px;margin:20px auto;padding:clamp(18px,4vw,32px);border-radius:24px;background:linear-gradient(145deg,#fff7e8,#e7f3ff);text-align:center;color:#654431}
+.word{font-size:clamp(2.8rem,11vw,5rem);font-weight:1000;line-height:1.05;letter-spacing:.08em}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:540px;margin:18px auto}
+.answer{min-height:68px;border:3px solid #d8e9f8;border-radius:18px;background:#fff;color:#1c4c83;font-size:clamp(1.3rem,5vw,2rem);font-weight:900}
+.answer:hover,.answer:focus-visible{border-color:#4798e3;outline:3px solid #4798e355}
+.feedback{text-align:center;font-size:1.15rem;font-weight:900;min-height:34px;margin:20px 0 8px}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.action{border:0;border-radius:999px;padding:12px 20px;background:#a8582d;color:#fff;font-weight:900;box-shadow:0 4px 0 #86431f}
+.action:hover{filter:brightness(1.04)}
+.action.alt{background:#edf4fb;color:#31577e;box-shadow:0 4px 0 #d4e4f4}
+.action:disabled{opacity:.5;cursor:default;box-shadow:none}
+.letters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:16px auto}
+.letter{width:52px;height:58px;border:2px solid #efc88e;border-radius:13px;background:#fff;color:#6f3e22;font-size:1.6rem;font-weight:1000}
+.trace{display:block;width:min(100%,520px);height:190px;margin:16px auto;border:3px dashed #ddbb90;border-radius:18px;background:repeating-linear-gradient(to bottom,#fff 0 60px,#f0e2cf 61px 63px);touch-action:none;cursor:crosshair}
+.resource-box{margin:26px 0 8px}
+.resource-box h2{font-size:1.15rem;color:#31577e;margin:0 0 10px}
+.resource-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.resource-link{display:flex;align-items:center;gap:12px;padding:13px 16px;border:2px solid #d8e9f8;border-radius:18px;background:#ffffffd9;color:#24558d;text-decoration:none;font-weight:800;box-shadow:0 4px 12px #23456b10}
+.resource-link:hover,.resource-link:focus-visible{border-color:#4798e3;outline:3px solid #4798e355}
+.resource-link span:first-child{font-size:1.8rem}
+.foot{text-align:center;color:#617790;font-size:.85rem;margin-top:24px}
+
+/* ---------- Completa palabras ---------- */
+.game-shell{margin-top:clamp(8px,2vw,18px)}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.game-hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid #cfe0f2;border-radius:999px;background:#fff;color:#31577e;padding:7px 12px;font-size:.9rem;font-weight:900;box-shadow:0 4px 10px #23456b10}
+.chip.level{border-color:var(--chip-color,#cfe0f2);color:var(--chip-color,#31577e);background:#fff}
+.chip.stars{border-color:#ffd967;background:#fff9df;color:#735515}
+.level-select{padding:clamp(16px,4vw,28px);border:3px solid #fff;border-radius:28px;background:#ffffffdf;box-shadow:var(--shadow)}
+.level-select h2{margin:0;font-size:clamp(1.5rem,4vw,2.1rem);color:#1c4c83}
+.level-select .lead{margin:8px 0 18px;color:#5d6f86;font-weight:700;line-height:1.45}
+.level-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:13px}
+.level-card{position:relative;display:flex;flex-direction:column;gap:7px;text-align:left;padding:18px;border:3px solid var(--level-color);border-radius:22px;background:linear-gradient(145deg,#fff,var(--level-soft));color:#18365e;box-shadow:0 8px 18px #23456b12;transition:transform .15s,box-shadow .15s}
+.level-card:hover,.level-card:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow-strong)}
+.level-card .level-emoji{font-size:2.4rem;line-height:1}
+.level-card h3{margin:0;font-size:1.35rem;color:var(--level-color)}
+.level-card .level-count{font-weight:900;font-size:.95rem}
+.level-card .level-visible{color:#526c89;font-size:.88rem;line-height:1.35;font-weight:700}
+.level-card .level-play{margin-top:auto;align-self:flex-start;border-radius:999px;background:var(--level-color);color:#fff;padding:7px 13px;font-size:.85rem;font-weight:900}
+.level-note{margin:16px 0 0;color:#617790;font-size:.82rem;line-height:1.4}
+
+.play-area{padding:clamp(14px,3.5vw,26px);border:3px solid #fff;border-radius:28px;background:#ffffffdf;box-shadow:var(--shadow)}
+.play-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tag{border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:900;letter-spacing:.03em;text-transform:uppercase}
+.tag.theme{background:#eef7ff;color:#2f6c9e;border:1px solid #cfe0f2}
+.tag.type{background:#fff4e4;color:#9a5a12;border:1px solid #f0d3a8}
+.clue-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:center;margin-bottom:18px}
+.clue-media{position:relative;min-height:250px;border-radius:22px;overflow:hidden;background:
+  radial-gradient(circle at 20% 20%,#fff 0,transparent 35%),
+  linear-gradient(145deg,#e8f7ff,#fff2d9 60%,#f2e8ff);display:grid;place-items:center;box-shadow:inset 0 0 0 3px #ffffffb0}
+.clue-media img{width:100%;height:100%;min-height:250px;max-height:340px;object-fit:cover;display:block}
+.clue-media.is-emoji .big-emoji{font-size:clamp(6.5rem,18vw,10rem);line-height:1;filter:drop-shadow(0 12px 14px #23456b2e);animation:floaty 3.6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.clue-text{padding:4px 2px}
+.clue-label{margin:0 0 6px;color:#8a5a2b;font-size:.8rem;font-weight:1000;letter-spacing:.12em;text-transform:uppercase}
+.clue-def{margin:0;color:#29445f;font-size:clamp(1.05rem,2.6vw,1.35rem);font-weight:800;line-height:1.5}
+.clue-credit{margin:10px 0 0;color:#7a8da2;font-size:.72rem;line-height:1.35}
+.word-panel{padding:clamp(14px,3vw,22px);border-radius:22px;background:linear-gradient(145deg,#f8fcff,#fffaf1);border:2px solid #e3eef8}
+.word-slots{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:2px 0 14px}
+.slot{width:clamp(34px,6.4vw,58px);height:clamp(46px,8vw,68px);display:grid;place-items:center;border-radius:14px;font-size:clamp(1.35rem,4.6vw,2.15rem);font-weight:1000;line-height:1}
+.slot.visible{background:#fff;border:3px solid #d8e9f8;color:#1c4c83;box-shadow:0 4px 10px #23456b0d}
+.slot.hidden{background:linear-gradient(145deg,#fff7e8,#ffe9c9);border:3px dashed #e0a34a;color:#b26a25}
+.slot.filled{background:#e4f7ec;border:3px solid #2f9e63;color:#1d6b42;animation:pop .24s ease-out}
+.slot.revealed{background:#fff3eb;border:3px solid #d07a1f;color:#8a4a12}
+@keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+.word-help{margin:0 0 12px;text-align:center;color:#5d6f86;font-weight:800;font-size:.95rem}
+.letter-pool{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
+.letter-tile{min-width:clamp(46px,9vw,58px);min-height:clamp(46px,9vw,58px);border:3px solid #cfe0f2;border-radius:16px;background:linear-gradient(145deg,#fff,#eef7ff);color:#1c4c83;font-size:clamp(1.25rem,4vw,1.6rem);font-weight:1000;box-shadow:0 4px 0 #d4e4f4;transition:transform .1s,opacity .2s}
+.letter-tile:hover:not(:disabled){transform:translateY(-2px);border-color:#7db6e8}
+.letter-tile:active:not(:disabled){transform:translateY(1px);box-shadow:0 2px 0 #d4e4f4}
+.letter-tile:disabled{opacity:.28;cursor:default;box-shadow:none}
+.letter-tile.wrong{animation:shake .32s;border-color:#e06a6a;background:#ffecec;color:#a33b3b}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.word-slots.shake{animation:shake .32s}
+.complete-feedback{text-align:center;font-size:clamp(1rem,2.8vw,1.18rem);font-weight:900;min-height:34px;margin:16px 0 6px;color:#31577e}
+.complete-feedback.good{color:#1d7a4b}
+.complete-feedback.bad{color:#a34a2a}
+
+.result{text-align:center;padding:clamp(22px,6vw,46px);border:3px solid #fff;border-radius:30px;background:#ffffffdf;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.result-star{font-size:clamp(5rem,18vw,9rem);line-height:1;color:#c6d4e2;filter:drop-shadow(0 10px 12px #23456b22);display:inline-block}
+.result[data-grade="gold"] .result-star{color:#f4b400;animation:star-in .7s cubic-bezier(.2,1.2,.4,1) both}
+.result[data-grade="silver"] .result-star{color:#b9c8d8}
+.result[data-grade="bronze"] .result-star{color:#d58a52}
+.result[data-grade="none"] .result-star{color:#d7e2ec}
+@keyframes star-in{0%{transform:scale(.4) rotate(-18deg);opacity:0}70%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.result h2{margin:6px 0 8px;font-size:clamp(1.6rem,5vw,2.5rem);color:#1c4c83}
+.result p{margin:6px auto;max-width:620px;color:#526c89;font-weight:800;line-height:1.5}
+.result .result-grade{font-size:1.05rem;font-weight:1000;letter-spacing:.08em;text-transform:uppercase;color:#735515}
+.result[data-grade="silver"] .result-grade{color:#52677c}
+.result[data-grade="bronze"] .result-grade{color:#86502d}
+.result[data-grade="none"] .result-grade{color:#7a8da2}
+.result .actions{margin-top:20px}
+.confetti{position:absolute;top:-12px;width:10px;height:16px;border-radius:3px;opacity:.9;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+.error{padding:18px;border-radius:16px;background:#ffeded;color:#8e3535;font-weight:800}
+.loading{padding:18px;border-radius:16px;background:#fff2d6;color:#74551d;font-weight:800}
+
+@media(max-width:720px){
+  .clue-card{grid-template-columns:1fr}
+  .clue-media{min-height:210px}
+  .clue-media img{min-height:210px;max-height:270px}
+}
+@media(max-width:520px){
+  .top{align-items:flex-start;gap:7px}
+  .back{padding:9px 10px;font-size:.9rem}
+  .scores{gap:4px}
+  .score{padding:7px 8px;gap:3px;font-size:.85rem}
+  .score .star{font-size:1rem}
+  .module{min-height:180px;padding:18px 12px}
+  .answers{gap:8px}
+  .answer{min-height:58px}
+  .game-top{align-items:flex-start}
+  .chip{font-size:.8rem;padding:6px 9px}
+  .clue-card{gap:12px;margin-bottom:14px}
+  .clue-media{min-height:170px}
+  .clue-media img{min-height:170px;max-height:210px}
+  .clue-def{font-size:1rem;line-height:1.45}
+  .word-panel{padding:12px}
+  .word-slots{gap:5px}
+  .slot{width:clamp(28px,6.4vw,44px);height:clamp(40px,8vw,54px);border-radius:11px}
+  .letter-pool{gap:7px}
+  .letter-tile{min-width:44px;min-height:44px;border-radius:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .confetti{display:none!important}
+}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <header class="top"><button class="back" id="backToMap" data-confirm-exit>← Volver al mapa</button><div class="scores" aria-label="Estrellas acumuladas en Mi Escritura"><div class="score gold" aria-label="Estrellas doradas"><span class="star">★</span><span id="goldScore">000</span></div><div class="score silver" aria-label="Estrellas plateadas"><span class="star">★</span><span id="silverScore">000</span></div><div class="score bronze" aria-label="Estrellas de bronce"><span class="star">★</span><span id="bronzeScore">000</span></div></div></header>
-  <h1>✍️ Mi Escritura</h1>
-  <section class="modules" id="modules" aria-label="Juegos de escritura"></section>
-  <section class="resource-box" aria-label="Recursos externos"><h2>Más ideas para escribir</h2><div class="resource-links"><a class="resource-link" href="https://www.cristic.com/1o-y-2o-de-primaria/castellano/" target="_blank" rel="noopener noreferrer"><span>✍️</span><span>Lengua y escritura · Cristic<br><small>Selección para 6–8 años</small></span></a><a class="resource-link" href="https://arbolabc.com/juegos-del-abecedario" target="_blank" rel="noopener noreferrer"><span>🔠</span><span>Juegos del abecedario · Árbol ABC<br><small>Recurso externo</small></span></a><a class="resource-link" href="https://www.cokitos.com/category/juegos-para-ninos-de-7-anos/" target="_blank" rel="noopener noreferrer"><span>🧩</span><span>Palabras y retos · Cokitos<br><small>Selección para 7 años</small></span></a></div></section>
-  <section class="play" id="play" aria-live="polite"><h2 id="title">Actividad</h2><p class="hint" id="hint">Elige una respuesta.</p><div id="activity"></div><div class="feedback" id="feedback" role="status"></div><div class="actions"><button class="action alt" id="change">Cambiar juego</button><button class="action" id="next" disabled>Siguiente reto →</button></div></section>
+  <header class="top">
+    <button class="back" id="backToMap" data-confirm-exit>← Volver al mapa</button>
+    <div class="scores" aria-label="Estrellas acumuladas en Mi Escritura">
+      <div class="score gold" aria-label="Estrellas doradas"><span class="star">★</span><span id="goldScore">000</span></div>
+      <div class="score silver" aria-label="Estrellas plateadas"><span class="star">★</span><span id="silverScore">000</span></div>
+      <div class="score bronze" aria-label="Estrellas de bronce"><span class="star">★</span><span id="bronzeScore">000</span></div>
+    </div>
+  </header>
+
+  <section id="hub">
+    <h1>✍️ Mi Escritura</h1>
+    <p class="subtitle">Elige un juego, completa retos y gana estrellas. En «Completa palabras» hay 160 palabras nuevas con pistas y definiciones.</p>
+    <section class="modules" id="modules" aria-label="Juegos de escritura"></section>
+    <section class="resource-box" aria-label="Recursos externos">
+      <h2>Más ideas para escribir</h2>
+      <div class="resource-links">
+        <a class="resource-link" href="https://www.cristic.com/1o-y-2o-de-primaria/castellano/" target="_blank" rel="noopener noreferrer"><span>✍️</span><span>Lengua y escritura · Cristic<br><small>Selección para 6–8 años</small></span></a>
+        <a class="resource-link" href="https://arbolabc.com/juegos-del-abecedario" target="_blank" rel="noopener noreferrer"><span>🔠</span><span>Juegos del abecedario · Árbol ABC<br><small>Recurso externo</small></span></a>
+        <a class="resource-link" href="https://www.cokitos.com/category/juegos-para-ninos-de-7-anos/" target="_blank" rel="noopener noreferrer"><span>🧩</span><span>Palabras y retos · Cokitos<br><small>Selección para 7 años</small></span></a>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ COMPLETA PALABRAS ============ -->
+  <section class="game-shell" id="completeGame" hidden aria-label="Juego Completa palabras">
+    <div class="game-top">
+      <button class="back" id="completeBack" type="button">← Juegos</button>
+      <div class="game-hud">
+        <span class="chip level" id="levelChip">Elige nivel</span>
+        <span class="chip" id="progressChip"></span>
+        <span class="chip stars" id="gameStars">★ 0</span>
+      </div>
+    </div>
+
+    <section class="level-select" id="levelSelect">
+      <h2>Elige tu nivel</h2>
+      <p class="lead">Cada partida tiene <strong>10 palabras</strong>. Las palabras salen al azar y ninguna se repite más de dos veces. Cuanto más difícil es el nivel, menos letras se ven.</p>
+      <div class="level-grid" id="levelGrid">
+        <p class="loading">Cargando las 160 palabras…</p>
+      </div>
+      <p class="level-note">Las pistas son fotos del vocabulario de Capi, del abecedario y de nuevos paisajes. Las definiciones están adaptadas de la RAE para niños de 7 años.</p>
+    </section>
+
+    <section class="play-area" id="playArea" hidden>
+      <div class="play-head">
+        <span class="tag theme" id="themeChip">Pista</span>
+        <span class="tag type" id="typeChip">Nombre</span>
+      </div>
+
+      <div class="clue-card">
+        <div class="clue-media" id="clueMedia"></div>
+        <div class="clue-text">
+          <p class="clue-label">Pista y definición</p>
+          <p class="clue-def" id="clueDef"></p>
+          <p class="clue-credit" id="clueCredit"></p>
+        </div>
+      </div>
+
+      <div class="word-panel">
+        <div class="word-slots" id="wordSlots" aria-live="polite"></div>
+        <p class="word-help" id="wordHelp">Toca las letras que faltan en el orden correcto.</p>
+        <div class="letter-pool" id="letterPool" aria-label="Letras disponibles"></div>
+      </div>
+
+      <p class="complete-feedback" id="completeFeedback" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <button class="action alt" id="skipWord" type="button">Saltar palabra</button>
+        <button class="action" id="nextWord" type="button" hidden>Siguiente palabra →</button>
+      </div>
+    </section>
+
+    <section class="result" id="resultArea" hidden data-grade="none" aria-live="polite">
+      <div class="result-star" id="resultStar" aria-hidden="true">★</div>
+      <p class="result-grade" id="resultGrade">SIN ESTRELLA</p>
+      <h2 id="resultTitle"></h2>
+      <p id="resultCopy"></p>
+      <p id="resultMeta"></p>
+      <div class="actions">
+        <button class="action" id="replay" type="button">Jugar otra vez</button>
+        <button class="action alt" id="changeLevel" type="button">Cambiar nivel</button>
+        <button class="action alt" id="backToHub" type="button">Volver a los juegos</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ TRAZAR / ORDENAR ============ -->
+  <section class="play" id="play" hidden aria-live="polite">
+    <h2 id="title">Actividad</h2>
+    <p class="hint" id="hint">Elige una respuesta.</p>
+    <div id="activity"></div>
+    <div class="feedback" id="feedback" role="status"></div>
+    <div class="actions">
+      <button class="action alt" id="change" type="button">Cambiar juego</button>
+      <button class="action" id="next" type="button" disabled>Siguiente reto →</button>
+    </div>
+  </section>
+
   <p class="foot">El progreso de Escritura se guarda en este dispositivo para el perfil activo.</p>
 </main>
+
 <script src="progress-shared.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-// Lista de módulos TEST: retirar una entrada elimina esa tarjeta sin tocar el resto del área.
-const testModules=[{mode:'trace',title:'Trazar letras',emoji:'✍️'},{mode:'complete',title:'Completa palabras',emoji:'🔠'},{mode:'order',title:'Ordena letras',emoji:'🧩'}];
-const params=new URLSearchParams(location.search),profileId=params.get('profile')||'mireia';
-document.getElementById('backToMap').onclick=()=>location.href=`mundo-mireia.html?avatar=restored&profile=${encodeURIComponent(profileId)}`;
-let progress=MiProgreso.load(profileId);
-const scores=MiProgreso.area(progress,'escritura');
-function renderScores(){for(const key of ['gold','silver','bronze'])$(key+'Score').textContent=String(scores[key]%1000).padStart(3,'0')}
-function saveProgress(game){progress.rounds=(Number(progress.rounds)||0)+1;progress.byGame[game]=(Number(progress.byGame[game])||0)+1;MiProgreso.persist(profileId,progress);renderScores()}
-let mode='complete',answered=false,traceStarted=false,current=null,chosen='';
-function renderModules(){$('modules').innerHTML=testModules.map(m=>`<button class="module" data-mode="${m.mode}"><span class="emoji" aria-hidden="true">${m.emoji}</span><strong>${m.title}</strong></button>`).join('');document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;$('play').classList.add('active');startRound();$('play').scrollIntoView({behavior:'smooth',block:'nearest'})}))}
-renderModules();renderScores();
-const fillItems=[{shown:'_asa',answer:'c',whole:'casa'},{shown:'fl_r',answer:'o',whole:'flor'},{shown:'ga_o',answer:'t',whole:'gato'},{shown:'l_na',answer:'u',whole:'luna'},{shown:'p_rro',answer:'e',whole:'perro'},{shown:'s_l',answer:'o',whole:'sol'}];
-const orderWords=['SOL','GATO','LUNA','FLOR','CASA','LIBRO'];
-function startRound(){answered=false;traceStarted=false;current=null;chosen='';$('feedback').textContent='';$('next').disabled=true;$('activity').innerHTML='';if(mode==='trace')traceRound();else if(mode==='complete')completeRound();else orderRound()}
-function award(game){if(answered)return;answered=true;scores.gold++;saveProgress(game);$('feedback').textContent='¡Muy bien! Respuesta correcta 😊';$('next').disabled=false}
-function traceRound(){const letters='ABCDEFGHJKLMNÑOPQRSTUVWXYZ';current=letters[Math.floor(Math.random()*letters.length)];$('title').textContent='Trazar letras';$('hint').textContent='Repasa la letra con el dedo o el ratón y luego confirma.';$('activity').innerHTML=`<div class="prompt"><div class="word">${current}</div><canvas class="trace" id="traceCanvas" aria-label="Zona para practicar el trazo de la letra"></canvas><button class="action" id="traceDone" type="button" disabled>Ya la repasé</button> <button class="action alt" id="traceClear" type="button">Borrar trazo</button></div>`;const canvas=$('traceCanvas'),ctx=canvas.getContext('2d');function fit(){const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.strokeStyle='#e07137';ctx.lineWidth=7;ctx.lineCap='round';ctx.lineJoin='round'}fit();let drawing=false;canvas.addEventListener('pointerdown',e=>{drawing=true;traceStarted=true;canvas.setPointerCapture(e.pointerId);const r=canvas.getBoundingClientRect();ctx.beginPath();ctx.moveTo(e.clientX-r.left,e.clientY-r.top);$('traceDone').disabled=false});canvas.addEventListener('pointermove',e=>{if(!drawing)return;const r=canvas.getBoundingClientRect();ctx.lineTo(e.clientX-r.left,e.clientY-r.top);ctx.stroke()});canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);$('traceClear').onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);traceStarted=false;$('traceDone').disabled=true};$('traceDone').onclick=()=>{if(traceStarted)award('trace')}}
-function completeRound(){const item=fillItems[Math.floor(Math.random()*fillItems.length)];current=item;$('title').textContent='Completa palabras';$('hint').textContent='¿Qué letra falta para terminar la palabra?';const decoys=['a','e','i','o','u','r','m','s','t','l','n','c','g'].filter(letter=>letter!==item.answer).sort(()=>Math.random()-.5).slice(0,3);const letters=[item.answer,...decoys].sort(()=>Math.random()-.5);$('activity').innerHTML=`<div class="prompt"><div class="word">${item.shown}</div><div class="answers">${letters.map(letter=>`<button class="answer" data-letter="${letter}">${letter}</button>`).join('')}</div></div>`;$('activity').querySelectorAll('[data-letter]').forEach(b=>b.addEventListener('click',()=>{if(answered)return;if(b.dataset.letter===item.answer){$('feedback').textContent=`¡Sí! Se escribe ${item.whole}.`;award('complete')}else $('feedback').textContent='Prueba con otra letra 😊'}))}
-function orderRound(){const word=orderWords[Math.floor(Math.random()*orderWords.length)],letters=[...word].map((letter,index)=>({letter,index})).sort(()=>Math.random()-.5);current=word;$('title').textContent='Ordena letras';$('hint').textContent='Toca las letras en el orden correcto para formar la palabra.';$('activity').innerHTML=`<div class="prompt"><div class="letters">${letters.map(x=>`<button class="letter" data-index="${x.index}" data-letter="${x.letter}">${x.letter}</button>`).join('')}</div><div id="builtWord" class="word" aria-live="polite"></div><button class="action alt" id="undoLetter" type="button">Borrar última</button></div>`;const built=$('builtWord');$('activity').querySelectorAll('[data-index]').forEach(b=>b.addEventListener('click',()=>{if(answered||b.disabled)return;b.disabled=true;chosen+=b.dataset.letter;built.textContent=chosen;if(chosen.length===word.length){if(chosen===word){$('feedback').textContent='¡Palabra formada! 🎉';award('order')}else $('feedback').textContent='Casi: borra y prueba otra vez.'}}));$('undoLetter').onclick=()=>{if(answered||!chosen)return;chosen=chosen.slice(0,-1);built.textContent=chosen;$('activity').querySelectorAll('[data-index]').forEach(b=>{if([...chosen].filter(x=>x===b.dataset.letter).length<[...current].filter(x=>x===b.dataset.letter).length)b.disabled=false});$('feedback').textContent=''}}
-$('next').addEventListener('click',startRound);$('change').addEventListener('click',()=>{$('play').classList.remove('active');$('modules').scrollIntoView({behavior:'smooth',block:'start'})});
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const profileId = params.get('profile') || 'mireia';
+document.getElementById('backToMap').onclick = () => location.href = `mundo-mireia.html?avatar=restored&profile=${encodeURIComponent(profileId)}`;
+
+let progress = MiProgreso.load(profileId);
+const scores = MiProgreso.area(progress, 'escritura');
+function renderScores() {
+  for (const key of ['gold', 'silver', 'bronze']) {
+    $(key + 'Score').textContent = String(scores[key] % 1000).padStart(3, '0');
+  }
+}
+function saveProgress(game) {
+  progress.rounds = (Number(progress.rounds) || 0) + 1;
+  progress.byGame[game] = (Number(progress.byGame[game]) || 0) + 1;
+  MiProgreso.persist(profileId, progress);
+  renderScores();
+}
+
+/* ---------- Navegación entre pantallas ---------- */
+const hub = $('hub');
+const completeGame = $('completeGame');
+const play = $('play');
+
+function showHub() {
+  hub.hidden = false;
+  completeGame.hidden = true;
+  play.hidden = true;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function showPlay() {
+  hub.hidden = true;
+  completeGame.hidden = true;
+  play.hidden = false;
+}
+function openComplete() {
+  hub.hidden = true;
+  play.hidden = true;
+  completeGame.hidden = false;
+  showLevelSelect();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- Módulos del hub ---------- */
+const testModules = [
+  { mode: 'trace', title: 'Trazar letras', emoji: '✍️', desc: 'Repasa letras con el dedo o el ratón.', badge: '' },
+  { mode: 'complete', title: 'Completa palabras', emoji: '🔠', desc: '160 palabras con foto, definición y 4 niveles.', badge: '160 palabras' },
+  { mode: 'order', title: 'Ordena letras', emoji: '🧩', desc: 'Forma palabras con las letras desordenadas.', badge: '' }
+];
+function renderModules() {
+  $('modules').innerHTML = testModules.map(m => `
+    <button class="module ${m.mode === 'complete' ? 'featured' : ''}" data-mode="${m.mode}" type="button">
+      ${m.badge ? `<span class="badge">${m.badge}</span>` : ''}
+      <span class="emoji" aria-hidden="true">${m.emoji}</span>
+      <strong>${m.title}</strong>
+      <small>${m.desc}</small>
+      <span class="go">Jugar →</span>
+    </button>`).join('');
+  document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.mode === 'complete') {
+      openComplete();
+    } else {
+      mode = b.dataset.mode;
+      showPlay();
+      startRound();
+      play.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }));
+}
+renderModules();
+renderScores();
+
+/* =====================================================================
+   COMPLETA PALABRAS
+   ===================================================================== */
+const COMPLETE = {
+  data: null,
+  level: 1,
+  queue: [],
+  index: 0,
+  score: 0,
+  current: null,
+  hidden: [],
+  filled: [],
+  nextIndex: 0,
+  perfect: true,
+  locked: false
+};
+
+const USAGE_KEY = 'completaPalabrasUsageV1_' + profileId;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function loadUsage() {
+  try {
+    return JSON.parse(localStorage.getItem(USAGE_KEY)) || {};
+  } catch (e) {
+    return {};
+  }
+}
+function saveUsage(usage) {
+  try {
+    localStorage.setItem(USAGE_KEY, JSON.stringify(usage));
+  } catch (e) {
+    /* Sin almacenamiento: la partida sigue en memoria. */
+  }
+}
+
+function pickWords(levelId) {
+  const all = COMPLETE.data.words.filter(w => w.level === levelId);
+  const usage = loadUsage();
+  let eligible = all.filter(w => (Number(usage[w.w]) || 0) < 2);
+  if (eligible.length < 10) {
+    all.forEach(w => { usage[w.w] = 0; });
+    eligible = all.slice();
+  }
+  const picked = shuffle(eligible).slice(0, 10);
+  picked.forEach(w => { usage[w.w] = (Number(usage[w.w]) || 0) + 1; });
+  saveUsage(usage);
+  return picked;
+}
+
+function buildMask(word, level) {
+  const n = Array.from(word).length;
+  let count;
+  if (level === 1) {
+    count = n >= 6 ? 2 : 1;
+  } else if (level === 2) {
+    count = Math.min(Math.max(2, Math.round(n * 0.38)), Math.floor(n * 0.4));
+  } else if (level === 3) {
+    count = Math.min(Math.max(3, Math.round(n * 0.48)), Math.floor(n * 0.5));
+  } else {
+    count = Math.min(Math.max(3, Math.round(n * 0.60)), n - 2);
+  }
+  count = Math.max(1, Math.min(count, n - 2));
+  const candidates = [];
+  for (let i = 1; i < n; i++) candidates.push(i);
+  return shuffle(candidates).slice(0, count).sort((a, b) => a - b);
+}
+
+function renderLevels() {
+  const levels = COMPLETE.data.meta.levels;
+  $('levelGrid').innerHTML = levels.map(l => `
+    <button class="level-card" type="button" data-level="${l.id}"
+      style="--level-color:${l.color};--level-soft:${l.soft}">
+      <span class="level-emoji" aria-hidden="true">${l.emoji}</span>
+      <h3>${l.name}</h3>
+      <span class="level-count">${l.count} palabras</span>
+      <span class="level-visible">${l.visible}</span>
+      <span class="level-play">Jugar →</span>
+    </button>`).join('');
+  $('levelGrid').querySelectorAll('[data-level]').forEach(btn => {
+    btn.addEventListener('click', () => startComplete(Number(btn.dataset.level)));
+  });
+}
+
+function showLevelSelect() {
+  $('levelSelect').hidden = false;
+  $('playArea').hidden = true;
+  $('resultArea').hidden = true;
+  $('levelChip').textContent = 'Elige nivel';
+  $('levelChip').style.removeProperty('--chip-color');
+  $('progressChip').textContent = '10 palabras por partida';
+  $('gameStars').textContent = '★ 0';
+}
+
+function startComplete(levelId) {
+  const level = COMPLETE.data.meta.levels.find(l => l.id === levelId);
+  COMPLETE.level = levelId;
+  COMPLETE.queue = pickWords(levelId);
+  COMPLETE.index = 0;
+  COMPLETE.score = 0;
+  $('levelSelect').hidden = true;
+  $('playArea').hidden = false;
+  $('resultArea').hidden = true;
+  $('levelChip').textContent = level.name;
+  $('levelChip').style.setProperty('--chip-color', level.color);
+  $('gameStars').textContent = '★ 0';
+  nextWord();
+}
+
+function nextWord() {
+  if (COMPLETE.index >= COMPLETE.queue.length) {
+    finishComplete();
+    return;
+  }
+  const word = COMPLETE.queue[COMPLETE.index];
+  COMPLETE.current = word;
+  COMPLETE.hidden = buildMask(word.w, COMPLETE.level);
+  COMPLETE.filled = new Array(Array.from(word.w).length).fill(false);
+  COMPLETE.nextIndex = 0;
+  COMPLETE.perfect = true;
+  COMPLETE.locked = false;
+
+  renderClue(word);
+  paintSlots();
+  renderPool(word);
+  $('completeFeedback').textContent = '';
+  $('completeFeedback').className = 'complete-feedback';
+  $('nextWord').hidden = true;
+  $('skipWord').hidden = false;
+  $('progressChip').textContent = `Palabra ${COMPLETE.index + 1} de ${COMPLETE.queue.length}`;
+  $('gameStars').textContent = `★ ${COMPLETE.score}`;
+}
+
+function renderClue(word) {
+  const media = $('clueMedia');
+  if (word.img) {
+    media.classList.remove('is-emoji');
+    media.innerHTML = `<img src="${word.img}" alt="" loading="eager">`;
+  } else {
+    media.classList.add('is-emoji');
+    media.innerHTML = `<span class="big-emoji" aria-hidden="true">${word.emoji || '❓'}</span>`;
+  }
+  $('clueDef').textContent = word.def;
+  $('clueCredit').textContent = word.credit || '';
+  $('themeChip').textContent = word.theme;
+  $('typeChip').textContent = word.type;
+  $('wordSlots').setAttribute('aria-label', `Palabra de ${Array.from(word.w).length} letras. Faltan ${COMPLETE.hidden.length} letras.`);
+}
+
+function paintSlots() {
+  const chars = Array.from(COMPLETE.current.w);
+  $('wordSlots').innerHTML = chars.map((ch, i) => {
+    if (!COMPLETE.hidden.includes(i)) {
+      return `<span class="slot visible">${ch.toLocaleUpperCase('es')}</span>`;
+    }
+    if (COMPLETE.filled[i]) {
+      return `<span class="slot filled">${ch.toLocaleUpperCase('es')}</span>`;
+    }
+    return `<span class="slot hidden" aria-hidden="true">?</span>`;
+  }).join('');
+}
+
+function renderPool(word) {
+  const chars = Array.from(word.w);
+  const missing = COMPLETE.hidden.map(i => chars[i]);
+  const decoyCount = Math.max(3, Math.min(6, missing.length + 2));
+  const alphabet = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
+  const used = new Set(missing.map(c => c.toLocaleUpperCase('es')));
+  const decoys = shuffle(alphabet.filter(c => !used.has(c))).slice(0, decoyCount);
+  const tiles = shuffle(missing.concat(decoys));
+  $('letterPool').innerHTML = tiles.map((letter, i) => `
+    <button type="button" class="letter-tile" data-letter="${letter}" data-id="t${i}">${letter.toLocaleUpperCase('es')}</button>`).join('');
+}
+
+function onLetterClick(event) {
+  const btn = event.target.closest('.letter-tile');
+  if (!btn || COMPLETE.locked || btn.disabled) return;
+  const expectedIndex = COMPLETE.hidden[COMPLETE.nextIndex];
+  const expected = Array.from(COMPLETE.current.w)[expectedIndex];
+  const got = btn.dataset.letter;
+  if (got.toLocaleLowerCase('es') === expected.toLocaleLowerCase('es')) {
+    COMPLETE.filled[expectedIndex] = true;
+    COMPLETE.nextIndex++;
+    btn.disabled = true;
+    btn.classList.add('used');
+    paintSlots();
+    $('completeFeedback').textContent = '¡Bien! Sigue así.';
+    $('completeFeedback').className = 'complete-feedback good';
+    if (COMPLETE.nextIndex >= COMPLETE.hidden.length) completeWord();
+  } else {
+    COMPLETE.perfect = false;
+    btn.classList.add('wrong');
+    setTimeout(() => btn.classList.remove('wrong'), 360);
+    $('wordSlots').classList.add('shake');
+    setTimeout(() => $('wordSlots').classList.remove('shake'), 360);
+    $('completeFeedback').textContent = 'Esa letra no es. Prueba otra vez.';
+    $('completeFeedback').className = 'complete-feedback bad';
+  }
+}
+
+function completeWord() {
+  COMPLETE.locked = true;
+  $('skipWord').hidden = true;
+  $('nextWord').hidden = false;
+  if (COMPLETE.perfect) {
+    COMPLETE.score++;
+    $('completeFeedback').textContent = `¡Correcto! «${COMPLETE.current.w}» se escribe así.`;
+    $('completeFeedback').className = 'complete-feedback good';
+  } else {
+    $('completeFeedback').textContent = `Palabra completada: «${COMPLETE.current.w}». Esta no suma para la estrella.`;
+    $('completeFeedback').className = 'complete-feedback bad';
+  }
+  $('gameStars').textContent = `★ ${COMPLETE.score}`;
+}
+
+function skipWord() {
+  if (COMPLETE.locked) return;
+  COMPLETE.perfect = false;
+  COMPLETE.locked = true;
+  COMPLETE.hidden.forEach(i => { COMPLETE.filled[i] = true; });
+  paintSlots();
+  $('letterPool').querySelectorAll('button').forEach(b => { b.disabled = true; });
+  $('skipWord').hidden = true;
+  $('nextWord').hidden = false;
+  $('completeFeedback').textContent = `La palabra era «${COMPLETE.current.w}».`;
+  $('completeFeedback').className = 'complete-feedback bad';
+}
+
+function finishComplete() {
+  const level = COMPLETE.data.meta.levels.find(l => l.id === COMPLETE.level);
+  const goldThreshold = COMPLETE.level >= 3 ? 9 : 10;
+  const grade = COMPLETE.score >= goldThreshold ? 'gold'
+    : COMPLETE.score >= 8 ? 'silver'
+    : COMPLETE.score >= 6 ? 'bronze'
+    : null;
+
+  progress.rounds = (Number(progress.rounds) || 0) + 1;
+  const gameKey = 'escritura_completa_' + level.key;
+  progress.byGame[gameKey] = (Number(progress.byGame[gameKey]) || 0) + 1;
+  if (grade) scores[grade] = (Number(scores[grade]) || 0) + 1;
+  MiProgreso.persist(profileId, progress);
+  renderScores();
+
+  $('playArea').hidden = true;
+  $('resultArea').hidden = false;
+  $('resultArea').dataset.grade = grade || 'none';
+  $('resultStar').textContent = '★';
+  $('resultGrade').textContent = grade ? ({ gold: 'ORO', silver: 'PLATA', bronze: 'BRONCE' })[grade] : 'SIN ESTRELLA';
+
+  $('resultTitle').textContent =
+    grade === 'gold' ? (COMPLETE.score === COMPLETE.queue.length ? '¡Palabra perfecta!' : '¡Nivel superado!')
+    : grade === 'silver' ? '¡Muy bien!'
+    : grade === 'bronze' ? '¡Buen trabajo!'
+    : '¡Sigue practicando!';
+
+  let copy = `Has acertado ${COMPLETE.score} de ${COMPLETE.queue.length} palabras a la primera. `;
+  if (grade === 'gold') copy += '¡Has ganado una estrella de oro!';
+  else if (grade === 'silver') copy += `¡Has ganado una estrella de plata! El oro se consigue con ${goldThreshold} aciertos.`;
+  else if (grade === 'bronze') copy += `¡Has ganado una estrella de bronce! El oro se consigue con ${goldThreshold} aciertos.`;
+  else copy += 'Con 6 aciertos consigues bronce. Repite el nivel o prueba otro.';
+  $('resultCopy').textContent = copy;
+  $('resultMeta').textContent = `${level.name} · ${COMPLETE.queue.length} palabras · ${grade ? 'Estrella de ' + ({ gold: 'oro', silver: 'plata', bronze: 'bronce' })[grade] : 'Sin estrella'}`;
+
+  if (grade === 'gold') launchConfetti();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function launchConfetti() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#ffd34d', '#ff8a5c', '#5cc9a7', '#6fb7ff', '#c58bff', '#ff7fb2'];
+  const result = $('resultArea');
+  for (let i = 0; i < 36; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+    piece.style.animationDelay = (Math.random() * 0.6) + 's';
+    piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+    result.appendChild(piece);
+    setTimeout(() => piece.remove(), 3800);
+  }
+}
+
+$('levelGrid').addEventListener('click', () => {});
+$('letterPool').addEventListener('click', onLetterClick);
+$('skipWord').addEventListener('click', skipWord);
+$('nextWord').addEventListener('click', () => {
+  COMPLETE.index++;
+  nextWord();
+});
+$('replay').addEventListener('click', () => startComplete(COMPLETE.level));
+$('changeLevel').addEventListener('click', showLevelSelect);
+$('backToHub').addEventListener('click', showHub);
+$('completeBack').addEventListener('click', showHub);
+
+fetch('data/completa-palabras.json')
+  .then(r => { if (!r.ok) throw new Error('No se pudo cargar el banco de palabras'); return r.json(); })
+  .then(data => {
+    COMPLETE.data = data;
+    renderLevels();
+  })
+  .catch(() => {
+    $('levelGrid').innerHTML = '<p class="error">No se pudo cargar el banco de palabras. Abre el juego desde el servidor local (no con doble clic en el archivo).</p>';
+  });
+
+/* =====================================================================
+   TRAZAR LETRAS Y ORDENAR LETRAS
+   ===================================================================== */
+let mode = 'complete', answered = false, traceStarted = false, current = null, chosen = '';
+
+const fillItems = [
+  { shown: '_asa', answer: 'c', whole: 'casa' },
+  { shown: 'fl_r', answer: 'o', whole: 'flor' },
+  { shown: 'ga_o', answer: 't', whole: 'gato' },
+  { shown: 'l_na', answer: 'u', whole: 'luna' },
+  { shown: 'p_rro', answer: 'e', whole: 'perro' },
+  { shown: 's_l', answer: 'o', whole: 'sol' }
+];
+const orderWords = ['SOL', 'GATO', 'LUNA', 'FLOR', 'CASA', 'LIBRO'];
+
+function startRound() {
+  answered = false;
+  traceStarted = false;
+  current = null;
+  chosen = '';
+  $('feedback').textContent = '';
+  $('next').disabled = true;
+  $('activity').innerHTML = '';
+  if (mode === 'trace') traceRound();
+  else if (mode === 'complete') completeRound();
+  else orderRound();
+}
+
+function award(game) {
+  if (answered) return;
+  answered = true;
+  scores.gold++;
+  saveProgress(game);
+  $('feedback').textContent = '¡Muy bien! Respuesta correcta 😊';
+  $('next').disabled = false;
+}
+
+function traceRound() {
+  const letters = 'ABCDEFGHJKLMNÑOPQRSTUVWXYZ';
+  current = letters[Math.floor(Math.random() * letters.length)];
+  $('title').textContent = 'Trazar letras';
+  $('hint').textContent = 'Repasa la letra con el dedo o el ratón y luego confirma.';
+  $('activity').innerHTML = `<div class="prompt"><div class="word">${current}</div><canvas class="trace" id="traceCanvas" aria-label="Zona para practicar el trazo de la letra"></canvas><button class="action" id="traceDone" type="button" disabled>Ya la repasé</button> <button class="action alt" id="traceClear" type="button">Borrar trazo</button></div>`;
+  const canvas = $('traceCanvas'), ctx = canvas.getContext('2d');
+  function fit() {
+    const rect = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.strokeStyle = '#e07137';
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+  }
+  fit();
+  let drawing = false;
+  canvas.addEventListener('pointerdown', e => {
+    drawing = true;
+    traceStarted = true;
+    canvas.setPointerCapture(e.pointerId);
+    const r = canvas.getBoundingClientRect();
+    ctx.beginPath();
+    ctx.moveTo(e.clientX - r.left, e.clientY - r.top);
+    $('traceDone').disabled = false;
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    const r = canvas.getBoundingClientRect();
+    ctx.lineTo(e.clientX - r.left, e.clientY - r.top);
+    ctx.stroke();
+  });
+  canvas.addEventListener('pointerup', () => { drawing = false; });
+  canvas.addEventListener('pointercancel', () => { drawing = false; });
+  $('traceClear').onclick = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    traceStarted = false;
+    $('traceDone').disabled = true;
+  };
+  $('traceDone').onclick = () => { if (traceStarted) award('trace'); };
+}
+
+function completeRound() {
+  const item = fillItems[Math.floor(Math.random() * fillItems.length)];
+  current = item;
+  $('title').textContent = 'Completa palabras';
+  $('hint').textContent = '¿Qué letra falta para terminar la palabra?';
+  const decoys = ['a', 'e', 'i', 'o', 'u', 'r', 'm', 's', 't', 'l', 'n', 'c', 'g']
+    .filter(letter => letter !== item.answer)
+    .sort(() => Math.random() - .5)
+    .slice(0, 3);
+  const letters = [item.answer, ...decoys].sort(() => Math.random() - .5);
+  $('activity').innerHTML = `<div class="prompt"><div class="word">${item.shown}</div><div class="answers">${letters.map(letter => `<button class="answer" data-letter="${letter}" type="button">${letter}</button>`).join('')}</div></div>`;
+  $('activity').querySelectorAll('[data-letter]').forEach(b => b.addEventListener('click', () => {
+    if (answered) return;
+    if (b.dataset.letter === item.answer) {
+      $('feedback').textContent = `¡Sí! Se escribe ${item.whole}.`;
+      award('complete');
+    } else {
+      $('feedback').textContent = 'Prueba con otra letra 😊';
+    }
+  }));
+}
+
+function orderRound() {
+  const word = orderWords[Math.floor(Math.random() * orderWords.length)];
+  const letters = [...word].map((letter, index) => ({ letter, index })).sort(() => Math.random() - .5);
+  current = word;
+  $('title').textContent = 'Ordena letras';
+  $('hint').textContent = 'Toca las letras en el orden correcto para formar la palabra.';
+  $('activity').innerHTML = `<div class="prompt"><div class="letters">${letters.map(x => `<button class="letter" data-index="${x.index}" data-letter="${x.letter}" type="button">${x.letter}</button>`).join('')}</div><div id="builtWord" class="word" aria-live="polite"></div><button class="action alt" id="undoLetter" type="button">Borrar última</button></div>`;
+  const built = $('builtWord');
+  $('activity').querySelectorAll('[data-index]').forEach(b => b.addEventListener('click', () => {
+    if (answered || b.disabled) return;
+    b.disabled = true;
+    chosen += b.dataset.letter;
+    built.textContent = chosen;
+    if (chosen.length === word.length) {
+      if (chosen === word) {
+        $('feedback').textContent = '¡Palabra formada! 🎉';
+        award('order');
+      } else {
+        $('feedback').textContent = 'Casi: borra y prueba otra vez.';
+      }
+    }
+  }));
+  $('undoLetter').onclick = () => {
+    if (answered || !chosen) return;
+    chosen = chosen.slice(0, -1);
+    built.textContent = chosen;
+    $('activity').querySelectorAll('[data-index]').forEach(b => {
+      if ([...chosen].filter(x => x === b.dataset.letter).length < [...current].filter(x => x === b.dataset.letter).length) {
+        b.disabled = false;
+      }
+    });
+    $('feedback').textContent = '';
+  };
+}
+
+$('next').addEventListener('click', startRound);
+$('change').addEventListener('click', showHub);
 </script>
 <script src="ui-language.js"></script>
 </body>
