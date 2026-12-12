@@ -136,6 +136,7 @@ Cambiar `guest` por `mireia` o `sofia` para probar cada perfil.
 | H48 | «Puzzle de las Comunidades Autónomas» | Juego nuevo publicado en `main` entre `e771e19` (23/11) y `a4a185c` (30/11). `peques/puzzle-comunidades.html` (37.131 B; 37.457 B tras la corrección de Melilla) con 19 territorios (17 comunidades + Ceuta y Melilla), formas geográficas reales, arrastrar o seleccionar pieza y tocar el mapa, y 209 MP3 (presentación + 10 curiosidades por territorio, voz DaveFX) en `peques/puzzle-comunidades/audio/es/`; geometría `ccaa-geometry.geojson` (85.690 B) y manifiesto `audio-manifest.json` (40.750 B). Tarjeta con NEW en la portada de Sofía (`peques/index.html`); no está integrado en `areas-test.html`. Verificado en producción el 10/12/2026: página, geometría, manifiesto y un MP3 responden 200. El 10/12/2026 se corrigió la escala de Melilla (su zona clicable pasó de 1,96×3,06 px a 47,16×71,51 px a 1280) y se hicieron clicables los recuadros de Canarias, Baleares, Ceuta y Melilla en `46daf62`; QA independiente **APTO CON OBSERVACIONES** (informe en `qa/puzzle-comunidades-2026-12-10.md`), con pendiente menor de ampliar las regiones pequeñas a 320 px. |
 | H49 | Retirada de `peques/puzzle-preview.html` | Vista previa publicada sin `noindex` y sin enlaces, acordada con el usuario el 10/12/2026; copia de seguridad con `SHA256.txt` en `C:\Users\Usuario\Downloads\ZZ - Mi_Mundo Back ups\MiMundo_backup_2026-12-10_puzzle-preview\`; publicado en `46daf62` (10/12/2026) y verificado: `puzzle-preview.html` devuelve **404** en producción y el puzzle actualizado responde 200. |
 | H50 | Comando `/seguir` y punto de control de estado | Creado el 12/12/2026 a petición del usuario: `.opencode/commands/seguir.md` permite retomar el proyecto leyendo `ESTADO-PROYECTO.md`, revisar git y producción y proponer o ejecutar la siguiente tarea. Se añade a `AGENTS.md` la regla de punto de control: tras cada hito y antes de agotar el cupo o el contexto, actualizar el estado para que otra IA pueda continuar (fecha, commits, hecho, pendiente, decisiones y cómo retomar). |
+| H51 | Archivo de la rama antigua `fix/puzzle-comunidades-19-territorios` | Revisada y retirada el 12/12/2026 a petición del usuario: divergió el 28/11 (`629702f`) con 10 commits propios frente a 25 de `main`, y sus mejoras (nombres, gentilicio, presentación, siluetas) ya existen en `main`, que además tiene la corrección de Melilla verificada por QA. Historia completa archivada en `Downloads\ZZ - Mi_Mundo Back ups\MiMundo_backup_2026-12-12_rama-fix-puzzle.bundle` (92.631.673 B, `git bundle verify` correcto); rama eliminada del remoto (no existía copia local). |
 
 ### En curso
 
@@ -200,6 +201,8 @@ Cambiar `guest` por `mireia` o `sofia` para probar cada perfil.
 
 Retirados el 05/11/2026 con copia en `Downloads`: `peques/Index-ok-04.11.26.html`, `peques/preview-mapa-mireia.html` y `peques/LEEME.txt`.
 `peques/puzzle-preview.html`, retirado el 10/12/2026 con copia en `Downloads`.
+
+Sin seguimiento por decisión del 12/12/2026 (no se versionan, se conservan en disco): `qa/` y las imágenes `peques/imagenes/abecedario/capybara-portrait.jpg`, `peques/imagenes/que-hora-es/brazo-derecho.webp`, `brazo-derecho-crop.png`, `brazo-izquierdo-crop.png`, `kakashi-body.png` y `kakashi-body-crop.png` (intermedias o sin uso).
 
 ### Audio del abecedario y de la aventura
 
@@ -373,7 +376,7 @@ Todas están en `C:\Users\Usuario\Downloads\ZZ - Mi_Mundo Back ups\`. Los hashes
 3. No cambiar estilo, colores, estructura ni idioma sin pedido.
 4. No tocar el fondo aprobado ni las imágenes de Addams.
 5. No editar los verificadores de Google/Bing.
-6. No commitear `qa/` ni `.opencode/`.
+6. No commitear `qa/` (informes, capturas y scripts locales). Los comandos y agentes de `.opencode/` (`.opencode/commands/`, `.opencode/agents/` y su `opencode.json`) sí se versionan desde el 12/12/2026 (H50).
 7. Verificar en local antes de publicar.
 8. GitHub Pages tarda 40-60 s; no declarar publicado hasta comprobarlo.
 9. Si algo no se puede comprobar, decirlo; no inventar resultados.
@@ -413,6 +416,10 @@ Todas están en `C:\Users\Usuario\Downloads\ZZ - Mi_Mundo Back ups\`. Los hashes
 | 14/11/2026 | `aee3daf` | «Un día en la vida de Sakura» publicado y verificado en GitHub Pages |
 | 15/11/2026 | `2f840d1` | «Mira lo que se» rediseñado (Naruto grande, burbuja al pie de la viñeta, hora en palabras y cuatro relojes con AM/PM), publicado y verificado en GitHub Pages |
 | 16/11/2026 | `8aa0bfd` | «¿Qué haces, Mireia?» publicado y verificado en GitHub Pages |
+| 10/12/2026 | `f7faecf`, `46daf62` | Puzzle documentado, vista previa retirada y corrección de Melilla |
+| 12/12/2026 | `3b630ea` | Verificación en producción del puzzle y de la vista previa retirada |
+| 12/12/2026 | `0aa50a9` | Comando `/seguir` y regla de punto de control |
+| 12/12/2026 | — | Rama `fix/puzzle-comunidades-19-territorios` archivada en bundle y eliminada |
 
 ---
 
@@ -432,6 +439,8 @@ Todas están en `C:\Users\Usuario\Downloads\ZZ - Mi_Mundo Back ups\`. Los hashes
 - **Banderas del mundo (R2):** publicado el 23/11/2026 en GitHub Pages en `f2bdc83` y verificado, solo para Mireia y Guest. Construido el 18/11 y actualizado hasta el 22/11. `peques/banderas-mundo.html` usa el mapamundi `banderas/mundi-portada.jpg` aportado por el usuario, con placas en español sobre los rótulos ingleses y zonas clicables. La vista de continente es un mapa del continente: 6 SVG en `banderas/mapas/` con la forma real de cada país relleno con su bandera sobre panel azul oscuro, tarjeta de información, audio del nombre en español (184 MP3 con la voz Helena), botón de sonido por perfil y lista completa de países en un `<details>` para los diminutos. El 20/11 Europa se recortó y estiró sus banderas a la masa principal; el 21/11 Asia, África y Oceanía recibieron el mismo tratamiento (marcos ajustados, mapas más grandes y zoom 2× global); el 22/11 América se dividió en Norteamérica (16 países) y Sudamérica (12 países), cada una con su mapa, progreso y quiz, migrando el progreso antiguo. Quiz de 10 preguntas por continente en modos fácil y difícil; estrellas oro 9–10, plata 7–8 y bronce 5–6, guardadas por continente/dificultad y sumadas al área `banderas` de Mi Progreso. Tarjeta NEW en Juegos. Pruebas: `check-continente.ps1` **OK** (6 mapas con los códigos exactos y 0 `<script>`, 1280/390/320 sin desbordamiento, clic en España con audio, teclado, desbloqueo del quiz con las 44 de Europa, Asia a 390, 0 errores de consola, 184 audios y 6 mapas en 200, capturas en `qa/shots/continente-*.png`); los 12 combos continente×dificultad siguen válidos. Informe de QA en `qa/banderas-mundo-2026-11-19.md`.
 
 - **Puzzle de las Comunidades Autónomas (H48–H49):** publicado en `main` (`a4a185c`, 30/11) y verificado en producción el 10/12/2026; 19 territorios con forma geográfica real, audio en español y curiosidades, con tarjeta NEW en la portada de Sofía. El 10/12/2026 se retiró `peques/puzzle-preview.html` (vista previa sin `noindex` ni enlaces) con copia en `Downloads`; su **404** en producción está verificado (publicado en `46daf62`), junto con la corrección de la escala de Melilla y las áreas de toque de las ciudades.
+
+- **Rama antigua archivada (12/12/2026):** `fix/puzzle-comunidades-19-territorios` divergió el 28/11 (`629702f`, 10 commits propios frente a 25 de `main`) y quedó supeditada: sus mejoras ya están en `main`, que además lleva la corrección de Melilla verificada. Historia completa en `Downloads\ZZ - Mi_Mundo Back ups\MiMundo_backup_2026-12-12_rama-fix-puzzle.bundle`; rama eliminada del remoto.
 
 0. **Real Madrid Cromos (R1):** publicado en `907da70` y verificado en GitHub Pages (juego, datos, portada, QA, mapa y área; flujo y giro 3D sin errores). `peques/real-madrid-cromos/` tiene `index.html` (10 cartas de dos caras MADRID/TODOS, cuenta atrás 10→1 y giro 3D), `data/players.json` (265 estadísticas con fuente y estado, asteriscos y «Sin registro fiable*») y `tests/validar-datos.html` (10/10 PASS). La carta de Cristiano usa la imagen aprobada; los otros 9 van con placeholder hasta tener retratos con licencia. Siguiente: integrar los 3 diseños de dos caras del usuario (CR7, Di Stéfano y Raúl) y valorar un mapa nuevo con más huecos. Pendientes de datos en `peques/real-madrid-cromos/TAREAS.md`.
 1. **¿Qué haces, Mireia? (H37):** publicado en `8aa0bfd` y verificado en GitHub Pages. `que-haces-mireia.html` (33.060 B) tiene 20 rutinas de 6:45 a 21:40, reloj analógico grande, insignia del momento del día, tres opciones (una correcta), teclado 1–3, feedback, modal y estrella en `ciencias`. Verificado a 1280×800, 390×844 y 320×640, con 20/20 oro, 18/20 oro, 14/20 plata, 10/20 bronce y 9/20 sin estrella, foco atrapado, Escape y repetir; sin errores de consola. El progreso de invitado quedó en `gold: 1`. En producción, la página y el hub (39.730 B) responden 200 con los bytes y hashes locales; `mireia-day.jpg` (32.616 B) y `gold-bg.jpg` (26.536 B) también.
