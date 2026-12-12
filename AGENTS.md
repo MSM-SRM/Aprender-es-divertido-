@@ -25,3 +25,4 @@ Sitio web estático (HTML, CSS y JavaScript) en español, con perfiles, cuentas 
 - No borrar archivos ni versiones sin autorización.
 - Conservar el estilo, los colores y el idioma existentes salvo orden de rediseño.
 - Verificar siempre en local antes de dar una tarea por terminada.
+- **Punto de control antes de agotar el cupo:** el proyecto debe poder retomarlo otra IA. Tras cada hito, y antes de que se agoten el cupo o el contexto, actualiza `ESTADO-PROYECTO.md` con fecha, commits, qué se hizo, qué queda, decisiones y cómo continuar. Si la interrupción es inminente, escribe el estado antes de empezar nada nuevo y no afirmes nada sin verificar.
