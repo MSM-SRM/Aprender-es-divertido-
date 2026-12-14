@@ -143,6 +143,12 @@ button{cursor:pointer;border:0;border-radius:16px;padding:12px 16px;font-weight:
 .game[data-alpha] .alpha-band{position:absolute;inset:auto 0 0;padding:24px 8px 10px;background:linear-gradient(to top,#fffffff0 55%,#ffffff00);display:block}
 .game[data-alpha] .alpha-band strong{display:block;font-size:.95rem;line-height:1.15}
 .game[data-alpha] .alpha-band small{display:block;margin-top:3px;font-size:.72rem;color:var(--muted);line-height:1.2}
+.game[data-cover]{padding:0;overflow:hidden}
+.game[data-cover] .game-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%}
+.game[data-cover] .game-band{position:absolute;inset:auto 0 0;padding:26px 12px 10px;background:linear-gradient(to top,#fffffff5 58%,#ffffff00);display:block}
+.game[data-cover] .game-band strong{display:block;font-size:.95rem;line-height:1.15}
+.game[data-cover] .game-band small{display:block;margin-top:3px;font-size:.72rem;color:var(--muted);line-height:1.2}
+@media(max-width:520px){.game[data-cover] .game-band{padding:16px 8px 8px}.game[data-cover] .game-band strong{font-size:.8rem}.game[data-cover] .game-band small{font-size:.64rem;margin-top:2px}}
 .game[data-map]{grid-column:1/-1;min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px;background:#efe6ff}
 .game[data-map] .emoji{font-size:2rem}
 .game[data-map] strong{font-size:1.1rem}
@@ -377,7 +383,7 @@ body.language-changing .app{animation:languageTumble .82s cubic-bezier(.22,.72,.
 <div id="home">
   <div class="section-title"><h2>🎮 Elige una actividad</h2><small id="levelText">Nivel descubrir</small></div>
   <div class="games">
-    <a class="game game-link" href="puzzle-comunidades.html"><span class="emoji" aria-hidden="true">🧩</span><span class="new-badge">NEW</span><strong>Puzzle de las Comunidades Autónomas</strong><span>Coloca las 19 piezas de España y descubre curiosidades de cada territorio.</span></a>
+    <a class="game game-link" href="puzzle-comunidades.html" data-cover><img class="game-cover" src="imagenes/puzzle-comunidades/portada.webp" alt="" width="864" height="1152"><span class="new-badge">NEW</span><span class="game-band"><strong>Puzzle de las Comunidades Autónomas</strong><small>Coloca las 19 piezas de España y descubre curiosidades de cada territorio.</small></span></a>
     <a class="game game-link" href="abecedario-capibara.html?profile=sofia" data-alpha><img class="alpha-cover" src="imagenes/abecedario/capi-reading-cover.svg" alt="" width="800" height="500"><span class="new-badge">NEW</span><span class="alpha-band"><strong>El abecedario de Capi</strong><small>Escucha, mira y aprende las letras.</small></span></a>
     <a class="game game-link" href="capibara-se-va-de-aventura.html?profile=sofia&amp;uiLang=es" data-vocab><span class="emoji" aria-hidden="true">🗺️</span><span class="new-badge">NEW</span><strong>Capi se va de aventura</strong><span>Aprende 20 palabras con fotos y juega a unirlas en cada lugar.</span></a>
     <button class="game" data-game="math"><span class="emoji">🔢</span><strong id="mathTitle">Contar objetos</strong><span id="mathDesc">Cuenta y elige el número.</span></button>
