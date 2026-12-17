@@ -6,19 +6,19 @@
   "images": [
     {
       "index": 1,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/tortuga.webp"
     },
     {
       "index": 2,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/pulpo.webp"
     },
     {
       "index": 3,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/paloma.webp"
     },
     {
       "index": 4,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/caracol.webp"
     },
     {
       "index": 5,
@@ -26,63 +26,63 @@
     },
     {
       "index": 6,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/oveja.webp"
     },
     {
       "index": 7,
-      "image": "imagenes/abecedario/o-owl.jpg"
+      "image": "imagenes/chistes/buho.webp"
     },
     {
       "index": 8,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/pez.webp"
     },
     {
       "index": 9,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/mejillon.webp"
     },
     {
       "index": 10,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/caballo.webp"
     },
     {
       "index": 11,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/pinguino.webp"
     },
     {
       "index": 12,
-      "image": "imagenes/abecedario/a-abeja.jpg"
+      "image": "imagenes/chistes/abeja.webp"
     },
     {
       "index": 13,
-      "image": "imagenes/abecedario/z-zebra.jpg"
+      "image": "imagenes/chistes/cebra.webp"
     },
     {
       "index": 14,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/cocodrilo.webp"
     },
     {
       "index": 15,
-      "image": "imagenes/abecedario/r-rabbit.jpg"
+      "image": "imagenes/chistes/conejo.webp"
     },
     {
       "index": 16,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/ballena.webp"
     },
     {
       "index": 17,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/ardilla.webp"
     },
     {
       "index": 18,
-      "image": "imagenes/abecedario/r-rana.jpg"
+      "image": "imagenes/chistes/rana.webp"
     },
     {
       "index": 19,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/perro.webp"
     },
     {
       "index": 20,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/camaleon.webp"
     },
     {
       "index": 21,
@@ -106,7 +106,7 @@
     },
     {
       "index": 26,
-      "image": "imagenes/abecedario/c-casa.jpg"
+      "image": "imagenes/chistes/objeto-silla.webp"
     },
     {
       "index": 27,
@@ -114,11 +114,11 @@
     },
     {
       "index": 28,
-      "image": "imagenes/abecedario/c-casa.jpg"
+      "image": "imagenes/chistes/puerta.webp"
     },
     {
       "index": 29,
-      "image": "imagenes/abecedario/x-xilofono.jpg"
+      "image": "imagenes/chistes/xilofono.webp"
     },
     {
       "index": 30,
@@ -130,7 +130,7 @@
     },
     {
       "index": 32,
-      "image": "imagenes/abecedario/c-casa.jpg"
+      "image": "imagenes/chistes/globo.webp"
     },
     {
       "index": 33,
@@ -142,7 +142,7 @@
     },
     {
       "index": 35,
-      "image": "imagenes/abecedario/t-tren.jpg"
+      "image": "imagenes/chistes/campana.webp"
     },
     {
       "index": 36,
@@ -150,43 +150,43 @@
     },
     {
       "index": 37,
-      "image": "imagenes/abecedario/w-waffle.jpg"
+      "image": "imagenes/chistes/comida-tostada.webp"
     },
     {
       "index": 38,
-      "image": "imagenes/abecedario/m-manzana.jpg"
+      "image": "imagenes/chistes/manzana.webp"
     },
     {
       "index": 39,
-      "image": "imagenes/abecedario/q-queso.jpg"
+      "image": "imagenes/chistes/queso.webp"
     },
     {
       "index": 40,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/platano.webp"
     },
     {
       "index": 41,
-      "image": "imagenes/abecedario/z-zanahoria.jpg"
+      "image": "imagenes/chistes/zanahoria.webp"
     },
     {
       "index": 42,
-      "image": "imagenes/abecedario/m-manzana.jpg"
+      "image": "imagenes/chistes/tomate.webp"
     },
     {
       "index": 43,
-      "image": "imagenes/abecedario/w-waffle.jpg"
+      "image": "imagenes/chistes/galleta.webp"
     },
     {
       "index": 44,
-      "image": "imagenes/abecedario/q-queso.jpg"
+      "image": "imagenes/chistes/comida-olla-arroz.webp"
     },
     {
       "index": 45,
-      "image": "imagenes/abecedario/y-yogur.jpg"
+      "image": "imagenes/chistes/fresa.webp"
     },
     {
       "index": 46,
-      "image": "imagenes/abecedario/m-manzana.jpg"
+      "image": "imagenes/chistes/patata.webp"
     },
     {
       "index": 47,
@@ -194,7 +194,7 @@
     },
     {
       "index": 48,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/pepino.webp"
     },
     {
       "index": 49,
@@ -202,27 +202,27 @@
     },
     {
       "index": 50,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/chocolate.webp"
     },
     {
       "index": 51,
-      "image": "imagenes/abecedario/w-waffle.jpg"
+      "image": "imagenes/chistes/palomitas.webp"
     },
     {
       "index": 52,
-      "image": "imagenes/abecedario/h-helado.jpg"
+      "image": "imagenes/chistes/helado.webp"
     },
     {
       "index": 53,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/comida-pure.webp"
     },
     {
       "index": 54,
-      "image": "imagenes/abecedario/m-manzana.jpg"
+      "image": "imagenes/chistes/naranja.webp"
     },
     {
       "index": 55,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/bocadillo.webp"
     },
     {
       "index": 56,
@@ -326,7 +326,7 @@
     },
     {
       "index": 81,
-      "image": "imagenes/abecedario/n-nube.jpg"
+      "image": "imagenes/chistes/nube.webp"
     },
     {
       "index": 82,
@@ -334,11 +334,11 @@
     },
     {
       "index": 83,
-      "image": "imagenes/abecedario/capi-reading-cover.svg"
+      "image": "imagenes/chistes/objeto-cuadro.webp"
     },
     {
       "index": 84,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/objeto-silencio.webp"
     },
     {
       "index": 85,
@@ -350,27 +350,27 @@
     },
     {
       "index": 87,
-      "image": "imagenes/abecedario/c-casa.jpg"
+      "image": "imagenes/chistes/botella.webp"
     },
     {
       "index": 88,
-      "image": "imagenes/abecedario/t-tren.jpg"
+      "image": "imagenes/chistes/objeto-ascensor.webp"
     },
     {
       "index": 89,
-      "image": "imagenes/abecedario/c-casa.jpg"
+      "image": "imagenes/chistes/casa-tejado.webp"
     },
     {
       "index": 90,
-      "image": "imagenes/abecedario/c-casa.jpg"
+      "image": "imagenes/chistes/objeto-mesa.webp"
     },
     {
       "index": 91,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/esponja.webp"
     },
     {
       "index": 92,
-      "image": "imagenes/abecedario/c-casa.jpg"
+      "image": "imagenes/chistes/valla.webp"
     },
     {
       "index": 93,
@@ -382,7 +382,7 @@
     },
     {
       "index": 95,
-      "image": "imagenes/abecedario/c-casa.jpg"
+      "image": "imagenes/chistes/rio.webp"
     },
     {
       "index": 96,
@@ -402,7 +402,7 @@
     },
     {
       "index": 100,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/objeto-luz.webp"
     },
     {
       "index": 101,
@@ -410,7 +410,7 @@
     },
     {
       "index": 102,
-      "image": "imagenes/abecedario/t-tren.jpg"
+      "image": "imagenes/chistes/objeto-carrito.webp"
     },
     {
       "index": 103,
@@ -418,7 +418,7 @@
     },
     {
       "index": 104,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/resfriado.webp"
     },
     {
       "index": 105,
@@ -426,11 +426,11 @@
     },
     {
       "index": 106,
-      "image": "imagenes/abecedario/f-flor.jpg"
+      "image": "imagenes/chistes/flor.webp"
     },
     {
       "index": 107,
-      "image": "imagenes/abecedario/n-nube.jpg"
+      "image": "imagenes/chistes/nube.webp"
     },
     {
       "index": 108,
@@ -438,7 +438,7 @@
     },
     {
       "index": 109,
-      "image": "imagenes/abecedario/w-waffle.jpg"
+      "image": "imagenes/chistes/cocinero.webp"
     },
     {
       "index": 110,
@@ -446,11 +446,11 @@
     },
     {
       "index": 111,
-      "image": "imagenes/abecedario/capi-reading-cover.svg"
+      "image": "imagenes/chistes/fotografo.webp"
     },
     {
       "index": 112,
-      "image": "imagenes/abecedario/t-tren.jpg"
+      "image": "imagenes/chistes/objeto-escalera.webp"
     },
     {
       "index": 113,
@@ -458,71 +458,71 @@
     },
     {
       "index": 114,
-      "image": "imagenes/abecedario/x-xilofono.jpg"
+      "image": "imagenes/chistes/xilofono.webp"
     },
     {
       "index": 115,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/pescador.webp"
     },
     {
       "index": 116,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/astronauta.webp"
     },
     {
       "index": 117,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/objeto-tijeras.webp"
     },
     {
       "index": 118,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/zapatero.webp"
     },
     {
       "index": 119,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/pintor.webp"
     },
     {
       "index": 120,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/objeto-carrete.webp"
     },
     {
       "index": 121,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/panadero.webp"
     },
     {
       "index": 122,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/bibliotecario.webp"
     },
     {
       "index": 123,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/reloj-despertador.webp"
     },
     {
       "index": 124,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/explorador.webp"
     },
     {
       "index": 125,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/campana.webp"
     },
     {
       "index": 126,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/caracol.webp"
     },
     {
       "index": 127,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/nota-musical.webp"
     },
     {
       "index": 128,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/pan.webp"
     },
     {
       "index": 129,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/objeto-bicicleta.webp"
     },
     {
       "index": 130,
-      "image": "imagenes/abecedario/capi-mascota.png"
+      "image": "imagenes/chistes/mago.webp"
     },
     {
       "index": 131,
