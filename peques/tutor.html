@@ -1,1 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1769aa">
+<title>Mi tutor · Mi Mundo de Aprendizaje</title>
+<script src="auth-guard.js"></script>
+<style>
+:root{color-scheme:light;--blue:#1769aa;--navy:#123d70;--gold:#ffcf52;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#d9f1ff,#f4f0ff 55%,#fff4d8);font-family:"Trebuchet MS",system-ui,sans-serif;color:#18385e;padding:14px}
+.app{width:min(100%,760px);min-height:calc(100vh - 28px);margin:auto;background:#ffffffed;border:3px solid #fff;border-radius:26px;box-shadow:0 12px 40px #18385e22;display:flex;flex-direction:column;overflow:hidden}
+header{padding:18px 20px;background:linear-gradient(110deg,#1769aa,#38a5ce);color:white;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1769aa;font-size:30px;border:3px solid #ffdc72}
+h1{font-size:clamp(20px,4vw,27px);margin:0}.subtitle{font-size:13px;opacity:.94;margin-top:3px}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,button{font:inherit}
+select{border:2px solid #d5e7f6;border-radius:12px;padding:8px;background:white;color:#18385e}
+.back{border:2px solid #fff8;border-radius:999px;background:#ffffff20;color:white;padding:9px 13px;font-weight:900;cursor:pointer}
+.intro{padding:13px 18px;background:#fff8df;border-bottom:1px solid #f1dfaa;font-size:14px;line-height:1.45}
+.chat{flex:1;min-height:280px;padding:18px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.msg{max-width:88%;padding:12px 15px;border-radius:18px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 2px 6px #173a6012}
+.msg.bot{align-self:flex-start;background:#e8f4ff;border:1px solid #c8e3f7;border-bottom-left-radius:5px}
+.msg.user{align-self:flex-end;background:#e9f8df;border:1px solid #cce9b9;border-bottom-right-radius:5px}
+.msg small{display:block;font-size:11px;font-weight:900;opacity:.65;margin-bottom:4px}
+.typing{align-self:flex-start;color:#526b85;font-size:13px;padding:6px 10px}
+.composer{padding:14px;border-top:1px solid #dce8f1;background:#f8fbff}
+form{display:flex;gap:9px;align-items:flex-end}
+textarea{flex:1;resize:vertical;min-height:52px;max-height:140px;border:2px solid #c9deef;border-radius:16px;padding:12px;font:inherit;font-size:16px;outline:none}
+textarea:focus{border-color:#2786c6;box-shadow:0 0 0 3px #2786c622}
+.send{min-height:52px;border:0;border-radius:15px;padding:0 19px;background:linear-gradient(#278bd0,#1763a5);color:white;font-weight:1000;cursor:pointer;box-shadow:0 4px 10px #1769aa44}
+.send:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
+.hint{font-size:11px;color:#60758a;margin:8px 4px 0;line-height:1.4}
+.status{min-height:20px;font-size:12px;color:#8a4b20;padding:0 4px}
+@media(max-width:520px){body{padding:0}.app{min-height:100vh;border:0;border-radius:0}.msg{max-width:94%}header{padding:14px}.chat{padding:13px}.composer{padding:10px}.send{padding:0 14px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header>
+  <div class="brand">
+    <div class="avatar" aria-hidden="true">🦉</div>
+    <div><h1 id="title">Mi tutor de aventuras</h1><div class="subtitle" id="subtitle">Preguntar, descubrir y aprender jugando</div></div>
+  </div>
+  <div class="controls">
+    <select id="language" aria-label="Idioma">
+      <option value="es">🇪🇸 Español</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="ca">🏴 Català</option>
+      <option value="de">🇩🇪 Deutsch</option>
+    </select>
+    <button class="back" id="back" type="button">← Volver</button>
+  </div>
+</header>
+<div class="intro" id="intro">¡Hola! 😊 Puedes preguntarme cosas de mates, lectura, ciencias, idiomas o cualquier tema que estés aprendiendo. Si te atascas, te daré pistas.</div>
+<section class="chat" id="chat" aria-live="polite">
+  <div class="msg bot"><small id="botLabel">TU TUTOR</small><span id="welcome">¡Hola! Soy tu ayudante para aprender. ¿Qué aventura empezamos hoy?</span></div>
+</section>
+<div class="composer">
+  <form id="form">
+    <textarea id="question" maxlength="1000" rows="2" placeholder="Escribe aquí tu pregunta…" required></textarea>
+    <button class="send" id="send" type="submit">Enviar ➤</button>
+  </form>
+  <div class="status" id="status" role="status"></div>
+  <div class="hint" id="hint">No escribas datos personales, contraseñas ni tu dirección. Tus preguntas no se guardan como historial.</div>
+</div>
+</main>
+<script>
+(() => {
+  const API_URL = "https://mi-mundo-aprendizaje-api.paguerapiso.workers.dev";
+  const params = new URLSearchParams(location.search);
+  const profile = params.get("profile") || "mireia";
+  const allowedProfiles = ["mireia", "sofia"];
+  const sessionKey = "mundoAprendizajeSession_" + profile;
+  const languageKey = "mundoAprendizajeUiLanguageV1_" + profile;
+  const $ = id => document.getElementById(id);
 
+  const words = {
+    es: {
+      title:"Mi tutor de aventuras", subtitle:"Preguntar, descubrir y aprender jugando",
+      back:"← Volver", intro:"¡Hola! 😊 Puedes preguntarme cosas de mates, lectura, ciencias, idiomas o cualquier tema que estés aprendiendo. Si te atascas, te daré pistas.",
+      welcome:"¡Hola! Soy tu ayudante para aprender. ¿Qué aventura empezamos hoy?",
+      placeholder:"Escribe aquí tu pregunta…", send:"Enviar ➤",
+      hint:"No escribas datos personales, contraseñas ni tu dirección. Tus preguntas no se guardan como historial.",
+      bot:"TU TUTOR", you:"TÚ", empty:"Escribe una pregunta primero.",
+      busy:"Estoy pensando…", error:"No he podido responder ahora. Prueba de nuevo dentro de un ratito.",
+      quota:"Hoy ya hemos hecho muchas preguntas. ¡Mañana seguimos aprendiendo!",
+      network:"No se ha podido conectar. Comprueba la conexión e inténtalo otra vez."
+    },
+    en: {
+      title:"My adventure tutor", subtitle:"Ask, discover and learn through play",
+      back:"← Back", intro:"Hello! 😊 Ask me about maths, reading, science, languages or anything you are learning. If you get stuck, I will give you clues.",
+      welcome:"Hello! I am your learning helper. What adventure shall we start today?",
+      placeholder:"Write your question here…", send:"Send ➤",
+      hint:"Do not write personal details, passwords or your address. Your questions are not saved as a chat history.",
+      bot:"YOUR TUTOR", you:"YOU", empty:"Write a question first.",
+      busy:"Thinking…", error:"I could not answer just now. Please try again in a little while.",
+      quota:"We have asked lots of questions today. Let us keep learning tomorrow!",
+      network:"Could not connect. Check your connection and try again."
+    },
+    ca: {
+      title:"El meu tutor d’aventures", subtitle:"Pregunta, descobreix i aprèn jugant",
+      back:"← Tornar", intro:"Hola! 😊 Em pots preguntar coses de mates, lectura, ciències, idiomes o qualsevol tema que estiguis aprenent. Si t’encalles, et donaré pistes.",
+      welcome:"Hola! Soc el teu ajudant per aprendre. Quina aventura comencem avui?",
+      placeholder:"Escriu aquí la teva pregunta…", send:"Envia ➤",
+      hint:"No escriguis dades personals, contrasenyes ni la teva adreça. Les preguntes no es guarden com a historial.",
+      bot:"EL TEU TUTOR", you:"TU", empty:"Escriu una pregunta primer.",
+      busy:"Estic pensant…", error:"Ara no he pogut respondre. Torna-ho a provar d’aquí una estona.",
+      quota:"Avui ja hem fet moltes preguntes. Demà continuarem aprenent!",
+      network:"No s’ha pogut connectar. Comprova la connexió i torna-ho a provar."
+    },
+    de: {
+      title:"Mein Abenteuer-Lernhelfer", subtitle:"Fragen, entdecken und spielerisch lernen",
+      back:"← Zurück", intro:"Hallo! 😊 Du kannst mich zu Mathe, Lesen, Naturwissenschaften, Sprachen oder deinen Lernthemen fragen. Wenn du nicht weiterkommst, gebe ich dir Hinweise.",
+      welcome:"Hallo! Ich helfe dir beim Lernen. Welches Abenteuer beginnen wir heute?",
+      placeholder:"Schreibe deine Frage hier…", send:"Senden ➤",
+      hint:"Schreibe keine persönlichen Daten, Passwörter oder deine Adresse. Deine Fragen werden nicht als Chatverlauf gespeichert.",
+      bot:"DEIN LERNHELFER", you:"DU", empty:"Schreibe zuerst eine Frage.",
+      busy:"Ich denke nach…", error:"Ich konnte gerade nicht antworten. Versuche es später noch einmal.",
+      quota:"Heute haben wir schon viele Fragen gestellt. Morgen lernen wir weiter!",
+      network:"Verbindung fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut."
+    }
+  };
+
+  if (!allowedProfiles.includes(profile)) {
+    location.replace("index.html");
+    return;
+  }
+
+  let session = null;
+  try { session = JSON.parse(localStorage.getItem(sessionKey) || "null"); } catch {}
+  if (!session?.token || !session?.expiresAt || Number(session.expiresAt) <= Math.floor(Date.now()/1000)) {
+    try { localStorage.removeItem(sessionKey); } catch {}
+    location.replace("index.html?profile=" + encodeURIComponent(profile));
+    return;
+  }
+
+  let language = "es";
+  try {
+    const saved = localStorage.getItem(languageKey) || localStorage.getItem("mundoAprendizajeLanguage") || "es";
+    if (["es","en","ca","de"].includes(saved)) language = saved;
+  } catch {}
+  const history = [];
+  let sending = false;
+
+  function applyLanguage() {
+    const t = words[language];
+    document.documentElement.lang = language;
+    $("title").textContent = t.title;
+    $("subtitle").textContent = t.subtitle;
+    $("back").textContent = t.back;
+    $("intro").textContent = t.intro;
+    $("welcome").textContent = t.welcome;
+    $("question").placeholder = t.placeholder;
+    $("send").textContent = t.send;
+    $("hint").textContent = t.hint;
+    $("botLabel").textContent = t.bot;
+    $("language").value = language;
+  }
+
+  function addMessage(role, content) {
+    const node = document.createElement("div");
+    node.className = "msg " + (role === "assistant" ? "bot" : "user");
+    const label = document.createElement("small");
+    label.textContent = role === "assistant" ? words[language].bot : words[language].you;
+    const body = document.createElement("span");
+    body.textContent = content;
+    node.append(label, body);
+    $("chat").append(node);
+    $("chat").scrollTop = $("chat").scrollHeight;
+  }
+
+  $("language").addEventListener("change", event => {
+    language = event.target.value;
+    try {
+      localStorage.setItem(languageKey, language);
+      localStorage.setItem("mundoAprendizajeLanguage", language);
+    } catch {}
+    applyLanguage();
+  });
+
+  $("back").addEventListener("click", () => {
+    if (profile === "sofia") location.href = "index.html?profile=sofia";
+    else location.href = "mundo-mireia.html?profile=mireia";
+  });
+
+  $("form").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (sending) return;
+
+    const message = $("question").value.trim();
+    if (!message) { $("status").textContent = words[language].empty; return; }
+    if (message.length > 1000) return;
+
+    sending = true;
+    $("send").disabled = true;
+    $("question").disabled = true;
+    $("status").textContent = words[language].busy;
+    addMessage("user", message);
+
+    const previousHistory = history.slice(-6);
+    history.push({ role:"user", content:message });
+
+    try {
+      const response = await fetch(API_URL, {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          action:"tutor",
+          token:session.token,
+          message,
+          language,
+          history:previousHistory
+        })
+      });
+
+      let data;
+      try { data = await response.json(); } catch { data = null; }
+
+      if (response.status === 429) {
+        $("status").textContent = words[language].quota;
+        history.pop();
+        return;
+      }
+
+      if (!response.ok || !data?.ok || !data.answer) {
+        $("status").textContent = data?.error || words[language].error;
+        history.pop();
+        return;
+      }
+
+      history.push({ role:"assistant", content:data.answer });
+      while (history.length > 6) history.shift();
+      addMessage("assistant", data.answer);
+      $("status").textContent = data.remainingToday != null
+        ? (language === "es" ? `Preguntas disponibles hoy: ${data.remainingToday}` :
+           language === "en" ? `Questions left today: ${data.remainingToday}` :
+           language === "ca" ? `Preguntes disponibles avui: ${data.remainingToday}` :
+           `Fragen heute übrig: ${data.remainingToday}`)
+        : "";
+      $("question").value = "";
+    } catch (error) {
+      $("status").textContent = words[language].network;
+      history.pop();
+    } finally {
+      sending = false;
+      $("send").disabled = false;
+      $("question").disabled = false;
+      $("question").focus();
+    }
+  });
+
+  applyLanguage();
+})();
+</script>
+</body>
+</html>
