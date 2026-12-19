@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#d99a1e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8E%3C/text%3E%3C/svg%3E">
-<title>Real Madrid Cromos · Mi Mundo de Aprendizaje</title>
+<title>Real Madrid · Mi Mundo de Aprendizaje</title>
 <script src="../auth-guard.js"></script>
 <script src="../exit-confirm.js" defer></script>
 <style>
@@ -57,15 +57,13 @@ a{color:inherit}
   border:2px solid #f0d9a8;border-radius:999px;background:#fffaf0e8;color:#7a4a12;
   font-weight:1000;font-size:.88rem;white-space:nowrap;box-shadow:0 4px 12px #7a4a1220;margin:0;
 }
-.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto}
-.pill-btn{cursor:pointer;transition:background .15s,transform .15s}
-.pill-btn:hover{background:#fff;transform:translateY(-1px)}
+#headerComic{transition:background .15s,transform .15s}
+#headerComic:hover{background:#fff;transform:translateY(-1px)}
 @media(max-width:700px){
   .top{flex-wrap:wrap;justify-content:center;gap:8px}
   .heading{order:-1;flex-basis:100%}
   .back{order:0;margin-right:auto}
-  .top-actions{order:1;margin-left:auto}
-  .pill-deco{display:none}
+  .top .pill{order:1;margin-left:auto}
 }
 
 /* ---------- Portada ---------- */
@@ -307,7 +305,7 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:n
   box-shadow:0 6px 14px #0007;font-size:1.15rem;
 }
 .comic-banner-copy{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:clamp(18px,3vw,28px)}
-.comic-banner-copy h3{margin:0;font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.08;color:#6b3a05}
+.comic-banner-copy h2{margin:0;font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.08;color:#6b3a05}
 .comic-banner-copy p{margin:0;color:#5f4527;font-weight:700;line-height:1.45;font-size:clamp(.92rem,2.2vw,1rem)}
 .comic-banner-copy .comic-banner-meta{font-size:.8rem;font-weight:900;color:#a86a0c}
 .comic-banner-copy .primary{align-self:flex-start;margin-top:4px}
@@ -506,18 +504,14 @@ body.comic-immersive{overflow:hidden}
   <header class="top">
     <a class="back" id="backToHub" href="../mundo-mireia.html?avatar=restored&amp;profile=mireia" data-confirm-exit>← Volver al mapa</a>
     <div class="heading">
-      <h1>Real Madrid Cromos</h1>
-      <p>10 cartas Diamante · cómic digital</p>
+      <h1>Real Madrid</h1>
     </div>
-    <div class="top-actions">
-      <button type="button" class="pill pill-btn" id="headerComic" title="Leer el cómic de Maracaná">📖 Cómic</button>
-      <p class="pill pill-deco" aria-hidden="true">💎 Diamante</p>
-    </div>
+    <button type="button" class="pill" id="headerComic" title="Leer el cómic de Maracaná">📖 Cómic</button>
   </header>
 
   <main id="main">
 
-    <section id="coverView" aria-labelledby="coverTitle">
+    <section id="coverView" aria-label="Real Madrid: cromos y cómic">
       <div class="start-card">
         <div class="start-media">
           <img src="assets/RMportada.png" width="1070" height="1470" alt="Caja de la colección Real Madrid Cromos, edición Diamante con 10 cartas" loading="eager">
@@ -533,13 +527,13 @@ body.comic-immersive{overflow:hidden}
       <p class="start-tip">Con «Siguiente» y «Atrás» pasas de carta. Con los botones MADRID / TODOS ves las dos caras, una cada vez.</p>
 
       <div class="comic-banner">
-        <button type="button" class="comic-banner-media" id="openComicCover" aria-label="Abrir el cómic de Maracaná 2027">
+        <button type="button" class="comic-banner-media" id="openComicCover" aria-label="Abrir el cómic Cómic Real Madrid">
           <img src="assets/comic/01-portada.webp" width="864" height="1152" alt="" loading="lazy">
         </button>
         <div class="comic-banner-copy">
-          <span class="kicker">Nuevo · Cómic digital</span>
-          <h3>¡Campeones 5-0! El cómic de Maracaná</h3>
-          <p>Vive la final de Maracaná 2027 página a página: el asalto, la mirada del tigre, el gol de 37 metros, los 22 pases y la fiesta en Madrid.</p>
+          <span class="kicker">Nuevo · Cómic</span>
+          <h2>Cómic Real Madrid</h2>
+          <p>¡Campeones 5-0! Vive la final de Maracaná 2027 página a página: el asalto, la mirada del tigre, el gol de 37 metros, los 22 pases y la fiesta en Madrid.</p>
           <p class="comic-banner-meta">9 páginas · Se lee en el ordenador, la tablet o el móvil</p>
           <button type="button" class="primary" id="openComic">📖 Leer el cómic</button>
         </div>
@@ -1282,7 +1276,7 @@ body.comic-immersive{overflow:hidden}
       comicState.returnView = cardView.hidden ? 'cover' : 'card';
       comicState.returnFocus = opts.focusEl || document.activeElement;
     }
-    comicClose.textContent = comicState.returnView === 'card' ? '← Volver a la carta' : '← Volver a la portada';
+    comicClose.textContent = comicState.returnView === 'card' ? '← Volver a la carta' : '← Volver a Real Madrid';
     comicState.open = true;
     coverView.hidden = true;
     cardView.hidden = true;
