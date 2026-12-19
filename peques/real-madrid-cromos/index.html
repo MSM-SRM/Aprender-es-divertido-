@@ -57,11 +57,15 @@ a{color:inherit}
   border:2px solid #f0d9a8;border-radius:999px;background:#fffaf0e8;color:#7a4a12;
   font-weight:1000;font-size:.88rem;white-space:nowrap;box-shadow:0 4px 12px #7a4a1220;margin:0;
 }
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto}
+.pill-btn{cursor:pointer;transition:background .15s,transform .15s}
+.pill-btn:hover{background:#fff;transform:translateY(-1px)}
 @media(max-width:700px){
   .top{flex-wrap:wrap;justify-content:center;gap:8px}
   .heading{order:-1;flex-basis:100%}
   .back{order:0;margin-right:auto}
-  .pill{order:1;margin-left:auto}
+  .top-actions{order:1;margin-left:auto}
+  .pill-deco{display:none}
 }
 
 /* ---------- Portada ---------- */
@@ -283,6 +287,194 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:n
 .data-notes b{color:#7a3f00}
 .legend{max-width:640px;margin:16px auto 0;text-align:center;font-size:.74rem;font-weight:800;color:#8a6a3f;line-height:1.5}
 
+/* ---------- Cómic digital: acceso desde la portada ---------- */
+.comic-banner{
+  display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);
+  max-width:920px;margin:16px auto 0;overflow:hidden;
+  border:3px solid #fff;border-radius:28px;background:linear-gradient(135deg,#fffaf0,#fff1d6);
+  box-shadow:0 14px 34px #7a4a1226;
+}
+.comic-banner-media{
+  position:relative;display:block;min-height:236px;padding:0;border:0;overflow:hidden;
+  background:radial-gradient(circle at 50% 20%,#1b3a63,#081527 70%);cursor:pointer;
+}
+.comic-banner-media img{display:block;width:100%;height:100%;min-height:236px;object-fit:cover;object-position:center 22%;transition:transform .35s ease}
+.comic-banner-media:hover img{transform:scale(1.04)}
+.comic-banner-media::after{
+  content:"📖";position:absolute;left:12px;bottom:12px;
+  display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+  border-radius:50%;background:linear-gradient(#f7c44b,#e09a18);border:2px solid #fff;
+  box-shadow:0 6px 14px #0007;font-size:1.15rem;
+}
+.comic-banner-copy{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:clamp(18px,3vw,28px)}
+.comic-banner-copy h3{margin:0;font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.08;color:#6b3a05}
+.comic-banner-copy p{margin:0;color:#5f4527;font-weight:700;line-height:1.45;font-size:clamp(.92rem,2.2vw,1rem)}
+.comic-banner-copy .comic-banner-meta{font-size:.8rem;font-weight:900;color:#a86a0c}
+.comic-banner-copy .primary{align-self:flex-start;margin-top:4px}
+@media(max-width:760px){
+  .comic-banner{grid-template-columns:1fr}
+  .comic-banner-media{min-height:0;aspect-ratio:16/10}
+  .comic-banner-media img{min-height:0;height:100%;object-position:center 18%}
+  .comic-banner-copy .primary{align-self:stretch}
+}
+
+/* ---------- Cómic digital: lector ---------- */
+.comic-view{max-width:1020px;margin:0 auto}
+.comic-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;margin:0 0 10px;
+  border:3px solid #fff;border-radius:22px;background:#fffaf0f5;
+  box-shadow:0 8px 22px #7a4a1220;
+}
+.comic-heading{flex:1;min-width:0;text-align:center}
+.comic-heading .kicker{display:block;margin:0 0 2px}
+.comic-heading h2{margin:0;font-size:clamp(1.05rem,2.8vw,1.5rem);line-height:1.1;color:#6b3a05}
+.comic-heading h2:focus{outline:none}
+.comic-head .ghost{white-space:nowrap}
+.comic-stage{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  height:clamp(300px,62vh,680px);
+  height:clamp(280px,calc(100vh - 360px),680px);
+  height:clamp(280px,calc(100dvh - 360px),680px);
+  padding:14px 76px;margin:0 0 10px;overflow:hidden;
+  border:3px solid #f0d9a8;border-radius:26px;
+  background:radial-gradient(circle at 50% 18%,#22497a 0,#0d2240 52%,#050c18 100%);
+  box-shadow:0 16px 36px #14263c47,inset 0 0 0 1px #ffffff22;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+.comic-stage::before{
+  content:"";position:absolute;inset:0;border-radius:23px;pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 45%,#f7d67d2e 0,transparent 55%),
+    repeating-linear-gradient(115deg,#ffffff08 0 2px,transparent 2px 18px);
+}
+.comic-page{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
+  height:100%;max-width:100%;max-height:100%;margin:0;
+}
+.comic-page img{
+  display:block;width:auto;height:auto;max-width:100%;max-height:100%;
+  border:3px solid #f7d67d;border-radius:8px;background:#fffaf0;
+  box-shadow:0 22px 48px #000a,0 0 0 1px #0006;
+  -webkit-user-drag:none;
+}
+@keyframes comicInNext{from{opacity:0;transform:translateX(26px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes comicInPrev{from{opacity:0;transform:translateX(-26px) scale(.985)}to{opacity:1;transform:none}}
+.comic-page img.page-next{animation:comicInNext .32s cubic-bezier(.2,.7,.25,1) both}
+.comic-page img.page-prev{animation:comicInPrev .32s cubic-bezier(.2,.7,.25,1) both}
+.comic-arrow{
+  position:absolute;top:50%;z-index:3;transform:translateY(-50%);
+  display:inline-flex;align-items:center;justify-content:center;
+  width:52px;height:52px;padding:0;border-radius:50%;border:3px solid #fff;
+  background:linear-gradient(#f7c44b,#e09a18);color:#4b2a00;
+  box-shadow:0 6px 0 #a86a0c,0 10px 20px #0007;
+  transition:transform .14s,opacity .14s,box-shadow .14s;
+}
+.comic-arrow svg{display:block;width:26px;height:26px}
+.comic-arrow:hover:not(:disabled){transform:translateY(-50%) scale(1.06)}
+.comic-arrow:active:not(:disabled){transform:translateY(-50%) translateY(2px);box-shadow:0 3px 0 #a86a0c}
+.comic-arrow:disabled{opacity:.35;cursor:not-allowed}
+.comic-arrow.prev{left:14px}
+.comic-arrow.next{right:14px}
+.comic-info{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;
+  padding:12px 16px;margin:0 0 10px;
+  border:3px solid #fff;border-radius:22px;background:var(--cream);
+  box-shadow:0 8px 22px #7a4a1220;
+}
+.comic-caption{flex:1 1 260px;min-width:0}
+.comic-tag{
+  display:inline-block;padding:2px 10px;border-radius:999px;
+  border:1px solid #e7c98a;background:#ffe9b3;color:#8a4a00;
+  font-size:.68rem;font-weight:1000;letter-spacing:.08em;text-transform:uppercase;
+}
+.comic-caption h3{margin:4px 0 2px;font-size:clamp(1.05rem,2.6vw,1.35rem);line-height:1.12;color:#6b3a05}
+.comic-caption p{margin:0;font-size:.88rem;font-weight:700;line-height:1.4;color:#6f5734}
+.comic-navbar{display:flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto}
+.comic-counter{
+  display:inline-flex;align-items:center;justify-content:center;min-width:74px;min-height:44px;padding:6px 12px;
+  border-radius:999px;border:2px solid #f0d9a8;
+  background:radial-gradient(circle at 35% 30%,#fff8e1,#ffd66b 60%,#e0a52e);
+  color:#5a3400;font-weight:1000;font-size:.95rem;white-space:nowrap;
+  box-shadow:0 3px 9px #7a4a122e,inset 0 0 0 2px #ffffffb0;
+}
+.comic-step{white-space:nowrap}
+.comic-thumbs{
+  position:relative;display:flex;gap:8px;padding:4px 4px 8px;margin:0 0 2px;
+  overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+}
+.comic-thumb{
+  position:relative;flex:0 0 auto;display:block;width:92px;height:68px;padding:0;
+  border:2px solid #f0d9a8;border-radius:12px;overflow:hidden;
+  background:radial-gradient(circle at 50% 30%,#1b3a63,#081527 75%);
+  opacity:.78;scroll-snap-align:center;
+  transition:transform .15s,border-color .15s,box-shadow .15s,opacity .15s;
+}
+.comic-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.comic-thumb span{
+  position:absolute;left:4px;bottom:4px;display:inline-flex;align-items:center;justify-content:center;
+  min-width:20px;height:20px;padding:0 5px;border-radius:999px;
+  background:#fffaf0eb;color:#7a3f00;font-size:.68rem;font-weight:1000;box-shadow:0 2px 5px #0004;
+}
+.comic-thumb:hover{opacity:1;transform:translateY(-2px)}
+.comic-thumb[aria-current="page"]{
+  opacity:1;border-color:#e09a18;transform:translateY(-2px);
+  box-shadow:0 0 0 2px #f7d67d,0 6px 14px #7a4a1233;
+}
+.comic-hint{margin:2px 0 0;text-align:center;font-weight:800;color:#8a5a1d;font-size:clamp(.78rem,2vw,.88rem)}
+@media(max-width:760px){
+  .comic-stage{padding:10px}
+  .comic-arrow{display:none}
+}
+@media(max-width:640px){
+  .comic-head{flex-wrap:wrap;row-gap:8px;padding:8px 10px}
+  .comic-heading{order:-1;flex-basis:100%;text-align:left;padding:2px 4px 0}
+  .comic-head .ghost{padding:8px 12px;font-size:.84rem}
+  .comic-head .comic-close{margin-right:auto}
+}
+@media(max-width:520px){
+  .comic-info{padding:10px 12px;gap:8px}
+  .comic-navbar{width:100%}
+  .comic-step{flex:1 1 0;padding:9px 10px;font-size:.86rem}
+  .comic-thumb{width:78px;height:60px}
+}
+
+/* Vista ampliada (pantalla completa) del cómic */
+body.comic-immersive{overflow:hidden}
+.comic-view.is-immersive{
+  position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;
+  width:100%;max-width:none;margin:0;padding:0;
+  background:radial-gradient(circle at 50% 30%,#17335a 0,#071322 60%,#030810 100%);
+}
+.comic-view.is-immersive .comic-head{
+  position:absolute;inset:0 0 auto 0;z-index:6;margin:0;padding:10px 14px;
+  border:0;border-radius:0;background:linear-gradient(#050c18e8,#050c1800);box-shadow:none;
+}
+.comic-view.is-immersive .comic-heading{text-align:center}
+.comic-view.is-immersive .comic-heading .kicker{color:#f7d67d}
+.comic-view.is-immersive .comic-heading h2{color:#fff;text-shadow:0 2px 8px #000}
+.comic-view.is-immersive .comic-stage{
+  flex:1 1 auto;height:auto;min-height:0;margin:0;padding:72px 84px 104px;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+}
+.comic-view.is-immersive .comic-stage::before{display:none}
+.comic-view.is-immersive .comic-info{
+  position:absolute;inset:auto 0 0 0;z-index:6;margin:0;padding:30px 16px 12px;
+  border:0;border-radius:0;background:linear-gradient(#050c1800,#050c18e0 32%,#050c18fa);box-shadow:none;
+  align-items:flex-end;
+}
+.comic-view.is-immersive .comic-tag{border-color:#f7d67d;background:#f7d67d;color:#4b2a00}
+.comic-view.is-immersive .comic-caption h3{color:#fff}
+.comic-view.is-immersive .comic-caption p{color:#e3ebf5}
+.comic-view.is-immersive .comic-thumbs,.comic-view.is-immersive .comic-hint{display:none}
+.comic-view.is-immersive .comic-arrow{width:48px;height:48px}
+@media(max-width:760px){
+  .comic-view.is-immersive .comic-stage{padding:104px 10px 144px}
+  .comic-view.is-immersive .comic-info{padding:20px 10px 10px;gap:6px 10px}
+  .comic-view.is-immersive .comic-caption p{display:none}
+  .comic-view.is-immersive .comic-arrow{display:none}
+}
+
 /* ---------- Estados ---------- */
 .loading,.load-error{max-width:620px;margin:24px auto;padding:18px;border-radius:20px;background:#fffaf0;border:3px solid #fff;text-align:center;font-weight:900;color:#7a4a12;box-shadow:0 10px 24px #7a4a1220}
 .load-error b{display:block;margin-bottom:6px;color:#a3113f}
@@ -315,9 +507,12 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:n
     <a class="back" id="backToHub" href="../mundo-mireia.html?avatar=restored&amp;profile=mireia" data-confirm-exit>← Volver al mapa</a>
     <div class="heading">
       <h1>Real Madrid Cromos</h1>
-      <p>10 cartas Diamante</p>
+      <p>10 cartas Diamante · cómic digital</p>
     </div>
-    <p class="pill" aria-hidden="true">💎 Diamante</p>
+    <div class="top-actions">
+      <button type="button" class="pill pill-btn" id="headerComic" title="Leer el cómic de Maracaná">📖 Cómic</button>
+      <p class="pill pill-deco" aria-hidden="true">💎 Diamante</p>
+    </div>
   </header>
 
   <main id="main">
@@ -336,6 +531,19 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:n
         </div>
       </div>
       <p class="start-tip">Con «Siguiente» y «Atrás» pasas de carta. Con los botones MADRID / TODOS ves las dos caras, una cada vez.</p>
+
+      <div class="comic-banner">
+        <button type="button" class="comic-banner-media" id="openComicCover" aria-label="Abrir el cómic de Maracaná 2027">
+          <img src="assets/comic/01-portada.webp" width="864" height="1152" alt="" loading="lazy">
+        </button>
+        <div class="comic-banner-copy">
+          <span class="kicker">Nuevo · Cómic digital</span>
+          <h3>¡Campeones 5-0! El cómic de Maracaná</h3>
+          <p>Vive la final de Maracaná 2027 página a página: el asalto, la mirada del tigre, el gol de 37 metros, los 22 pases y la fiesta en Madrid.</p>
+          <p class="comic-banner-meta">9 páginas · Se lee en el ordenador, la tablet o el móvil</p>
+          <button type="button" class="primary" id="openComic">📖 Leer el cómic</button>
+        </div>
+      </div>
     </section>
 
     <section id="cardView" aria-labelledby="cardTitle" hidden>
@@ -380,6 +588,46 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:n
       </div>
     </section>
 
+    <section id="comicView" class="comic-view" aria-labelledby="comicTitle" hidden>
+      <div class="comic-head">
+        <button type="button" class="ghost comic-close" id="comicClose">← Volver</button>
+        <div class="comic-heading">
+          <span class="kicker">Cómic digital · Real Madrid</span>
+          <h2 id="comicTitle" tabindex="-1">¡Campeones 5-0! Maracaná 2027</h2>
+        </div>
+        <button type="button" class="ghost comic-btn" id="comicZoom" aria-pressed="false" title="Ver el cómic a pantalla completa">🔍 Ampliar</button>
+      </div>
+
+      <div class="comic-stage" id="comicStage">
+        <button type="button" class="comic-arrow prev" id="comicArrowPrev" aria-label="Página anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <figure class="comic-page" id="comicPageWrap">
+          <img id="comicPageImg" src="assets/comic/01-portada.webp" width="864" height="1152" alt="Portada del cómic: el Real Madrid celebra con la Copa de Europa en Maracaná.">
+        </figure>
+        <button type="button" class="comic-arrow next" id="comicArrowNext" aria-label="Página siguiente">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="comic-info">
+        <div class="comic-caption">
+          <span class="comic-tag" id="comicTag">Portada</span>
+          <h3 id="comicPageTitle">¡Edición histórica!</h3>
+          <p id="comicPageCaption">Real Madrid · Final Maracaná 2027: ¡Campeones 5-0!</p>
+        </div>
+        <div class="comic-navbar">
+          <button type="button" class="ghost comic-step" id="comicPrev" aria-label="Página anterior">← Anterior</button>
+          <span class="comic-counter" id="comicCounter" aria-hidden="true">1 / 9</span>
+          <button type="button" class="ghost comic-step" id="comicNext">Siguiente <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+
+      <div class="comic-thumbs" id="comicThumbs" role="group" aria-label="Páginas del cómic"></div>
+      <p class="comic-hint">Usa las flechas ← → del teclado o desliza el dedo sobre la página para avanzar.</p>
+      <p class="sr-only" id="comicLive" aria-live="polite"></p>
+    </section>
+
     <div id="statusBox" class="loading" role="status">Cargando las cartas…</div>
 
   </main>
@@ -396,6 +644,10 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:n
   var params = new URLSearchParams(location.search);
   var profileId = params.get('profile') || 'mireia';
   var state = { players: [], current: null, face: 'madrid', lastId: null };
+  var comicState = {
+    index: 0, open: false, immersive: false, returnView: 'cover',
+    returnFocus: null, pendingError: null, loaded: {}
+  };
 
   var $ = function (id) { return document.getElementById(id); };
   var coverView = $('coverView');
@@ -420,6 +672,83 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:n
   var flipFront = $('flipFront');
   var flipBack = $('flipBack');
   var backPhoto = $('backPhoto');
+
+  /* Cómic digital: 9 láminas en assets/comic (y miniaturas en assets/comic/thumbs). */
+  var COMIC_PAGES = [
+    {
+      src: 'assets/comic/01-portada.webp', thumb: 'assets/comic/thumbs/01-portada.webp', w: 864, h: 1152,
+      tag: 'Portada', title: '¡Edición histórica!',
+      caption: 'Real Madrid · Final Maracaná 2027: ¡Campeones 5-0! Comienza la fiesta.',
+      alt: 'Portada del cómic: los jugadores del Real Madrid levantan la Copa de Europa en Maracaná entre confeti, con el título «Final Maracaná 2027: ¡Campeones 5-0!».'
+    },
+    {
+      src: 'assets/comic/02-escena-1.webp', thumb: 'assets/comic/thumbs/02-escena-1.webp', w: 1344, h: 756,
+      tag: 'Escena 1', title: '¡Asalto en Maracaná!',
+      caption: 'Primer tiempo: el VAR no ve nada, el árbitro tampoco y el marcador sigue 0-0.',
+      alt: 'Primer tiempo en Maracaná: jugadores del Real Madrid y del Barcelona disputan el balón; el árbitro señala el VAR y un jugador se queja de que falta.'
+    },
+    {
+      src: 'assets/comic/03-descanso.webp', thumb: 'assets/comic/thumbs/03-descanso.webp', w: 1344, h: 756,
+      tag: 'El descanso', title: 'La mirada del tigre',
+      caption: 'Hora de la verdad en el vestuario: sale Ronaldo y el Madrid va a por todas.',
+      alt: 'En el vestuario, el entrenador da la charla al equipo; Ronaldo, con el dorsal 7, escucha con una nube que dice «¡Vamos!».'
+    },
+    {
+      src: 'assets/comic/04-gol-1-0-2-0.webp', thumb: 'assets/comic/thumbs/04-gol-1-0-2-0.webp', w: 1344, h: 756,
+      tag: 'Goles', title: '¡37 metros! · 1-0 y 2-0',
+      caption: 'Primero un misil desde 37 metros; después, «magia en Maracaná».',
+      alt: 'Dos viñetas: Ronaldo lanza una falta desde 37 metros y marca el 1-0; después llega el 2-0 con una jugada de magia en Maracaná.'
+    },
+    {
+      src: 'assets/comic/05-22-pases.webp', thumb: 'assets/comic/thumbs/05-22-pases.webp', w: 1344, h: 756,
+      tag: 'Jugadón', title: '22 pases · ¡Tiki-taka total!',
+      caption: 'Desde las manos de Iker hasta el 5-0 histórico: 22 pases de toda la plantilla.',
+      alt: 'Cinco viñetas muestran la jugada de 22 pases: desde las manos de Iker hasta el último pase y el gol de Benzema para el 5-0.'
+    },
+    {
+      src: 'assets/comic/06-pagina-8.webp', thumb: 'assets/comic/thumbs/06-pagina-8.webp', w: 864, h: 1152,
+      tag: 'Pitido final', title: '¡Campeones de Europa!',
+      caption: 'Minuto 90: Real Madrid 5-0 Barça. La manita de leyenda y la gloria es blanca.',
+      alt: 'Página 8: el pitido final con el marcador Real Madrid 5-0 Barça en el minuto 90; el equipo celebra ser campeón de Europa entre fuegos artificiales.'
+    },
+    {
+      src: 'assets/comic/07-pagina-9.webp', thumb: 'assets/comic/thumbs/07-pagina-9.webp', w: 864, h: 1152,
+      tag: 'Vuelta a casa', title: '¡Próxima parada: Madrid!',
+      caption: 'La Copa viaja en avión de Río a Barajas, desfile en autobús y celebración en Cibeles.',
+      alt: 'Página 9: el equipo viaja en avión con la Copa de Río a Barajas, desfila en autobús y celebra con la afición en la fuente de Cibeles.'
+    },
+    {
+      src: 'assets/comic/08-pagina-10.webp', thumb: 'assets/comic/thumbs/08-pagina-10.webp', w: 864, h: 1152,
+      tag: 'El Bernabéu', title: '¡Siuuuu en Madrid!',
+      caption: '¡Ya estamos en casa! El Bernabéu se rinde y canta «1, 2, 3… ¡Siuuuu!».',
+      alt: 'Página 10: el autobús llega al Bernabéu; los jugadores reciben el aplauso del vestuario y del estadio y celebran en el centro del campo.'
+    },
+    {
+      src: 'assets/comic/09-pagina-11.webp', thumb: 'assets/comic/thumbs/09-pagina-11.webp', w: 864, h: 1152,
+      tag: 'Final', title: 'El regreso de los campeones',
+      caption: 'El Santiago Bernabéu iluminado: «¡Campeones de Europa 2027! Real Madrid 5-0 Barça». Fin.',
+      alt: 'Página 11: el Santiago Bernabéu iluminado de noche con el mensaje «¡Campeones de Europa 2027! Real Madrid 5-0 Barça» y la afición celebrando en la calle.'
+    }
+  ];
+  var comicView = $('comicView');
+  var comicTitle = $('comicTitle');
+  var comicStage = $('comicStage');
+  var comicPageImg = $('comicPageImg');
+  var comicTag = $('comicTag');
+  var comicPageTitle = $('comicPageTitle');
+  var comicPageCaption = $('comicPageCaption');
+  var comicCounter = $('comicCounter');
+  var comicPrev = $('comicPrev');
+  var comicNext = $('comicNext');
+  var comicArrowPrev = $('comicArrowPrev');
+  var comicArrowNext = $('comicArrowNext');
+  var comicThumbs = $('comicThumbs');
+  var comicLive = $('comicLive');
+  var comicZoom = $('comicZoom');
+  var comicClose = $('comicClose');
+  var openComicBtn = $('openComic');
+  var openComicCover = $('openComicCover');
+  var headerComic = $('headerComic');
 
   var CREST = '<svg class="crest" viewBox="0 0 120 150" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M20 48h80l-5 58a35 35 0 0 1-35 28 35 35 0 0 1-35-28z"/><path d="M20 48 30 36l13 9 17-16 17 16 13-9 10 12"/><circle cx="60" cy="94" r="24"/><path d="M49 105V85l11 11 11-11v20"/></svg>';
   var SIL = '<svg class="sil" viewBox="0 0 200 260" aria-hidden="true" focusable="false"><circle cx="100" cy="82" r="44" fill="currentColor" opacity=".95"/><path d="M100 134c-44 0-72 26-77 66l-3 60h160l-3-60c-5-40-33-66-77-66z" fill="currentColor" opacity=".9"/></svg>';
@@ -807,6 +1136,7 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:n
   }
 
   function fail(error) {
+    if (comicState.open) { comicState.pendingError = error; return; }
     statusBox.hidden = false;
     statusBox.className = 'load-error';
     statusBox.innerHTML = '<b>No se pudieron cargar las cartas</b>' +
@@ -818,7 +1148,190 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:n
     state.players = (data.players || []).slice().sort(function (a, b) { return a.order - b.order; });
     if (!state.players.length) { throw new Error('players.json no contiene jugadores'); }
     statusBox.hidden = true;
-    coverView.hidden = false;
+    if (!comicState.open) { coverView.hidden = false; }
+  }
+
+  /* ---------- Cómic digital: lector ---------- */
+  function comicSyncURL(isOpen, index) {
+    try {
+      var url = new URL(location.href);
+      if (isOpen) { url.searchParams.set('comic', String(index + 1)); }
+      else { url.searchParams.delete('comic'); }
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (e) {}
+  }
+
+  function comicPreload() {
+    COMIC_PAGES.forEach(function (page) {
+      if (comicState.loaded[page.src]) { return; }
+      var im = new Image();
+      im.onload = function () { comicState.loaded[page.src] = true; };
+      im.src = page.src;
+    });
+    COMIC_PAGES.forEach(function (page) {
+      if (comicState.loaded[page.thumb]) { return; }
+      var im = new Image();
+      im.onload = function () { comicState.loaded[page.thumb] = true; };
+      im.src = page.thumb;
+    });
+  }
+
+  function comicAnimate(dir) {
+    comicPageImg.classList.remove('page-next', 'page-prev');
+    if (!dir) { return; }
+    void comicPageImg.offsetWidth;
+    comicPageImg.classList.add(dir > 0 ? 'page-next' : 'page-prev');
+  }
+
+  function comicCenterThumb(index) {
+    var thumbs = comicThumbs.querySelectorAll('.comic-thumb');
+    var active = thumbs[index];
+    if (!active || comicThumbs.scrollWidth <= comicThumbs.clientWidth + 2) { return; }
+    var target = active.offsetLeft - (comicThumbs.clientWidth - active.offsetWidth) / 2;
+    target = Math.max(0, Math.min(comicThumbs.scrollWidth - comicThumbs.clientWidth, target));
+    if (typeof comicThumbs.scrollTo === 'function') {
+      comicThumbs.scrollTo({ left: target, behavior: 'smooth' });
+    } else {
+      comicThumbs.scrollLeft = target;
+    }
+  }
+
+  function sizeComicStage() {
+    if (!comicState.open) { return; }
+    if (comicState.immersive) { comicStage.style.height = ''; return; }
+    var page = COMIC_PAGES[comicState.index];
+    var styles = window.getComputedStyle(comicStage);
+    var padX = parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight);
+    var padY = parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
+    var availW = Math.max(120, comicStage.clientWidth - padX);
+    var narrow = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
+    var baseH = Math.max(240, Math.min(680, window.innerHeight - (narrow ? 400 : 360)));
+    var naturalH = availW * (page.h / page.w) + padY;
+    comicStage.style.height = Math.round(Math.min(baseH, Math.max(220, naturalH))) + 'px';
+  }
+
+  function showComicPage(index, animate) {
+    var total = COMIC_PAGES.length;
+    index = Math.max(0, Math.min(total - 1, Number(index) || 0));
+    var dir = 0;
+    if (animate && index !== comicState.index) { dir = index > comicState.index ? 1 : -1; }
+    comicState.index = index;
+    var page = COMIC_PAGES[index];
+    sizeComicStage();
+    comicTag.textContent = page.tag;
+    comicPageTitle.textContent = page.title;
+    comicPageCaption.textContent = page.caption;
+    comicCounter.textContent = (index + 1) + ' / ' + total;
+    comicPageImg.alt = page.alt;
+    comicPageImg.width = page.w;
+    comicPageImg.height = page.h;
+    if (comicPageImg.getAttribute('src') !== page.src) {
+      comicPageImg.onload = function () {
+        comicPageImg.onload = null;
+        comicAnimate(dir || 1);
+      };
+      comicPageImg.src = page.src;
+    } else {
+      comicAnimate(dir);
+    }
+    var isFirst = index === 0;
+    var isLast = index === total - 1;
+    comicPrev.disabled = isFirst;
+    comicArrowPrev.disabled = isFirst;
+    comicArrowNext.disabled = isLast;
+    comicNext.disabled = false;
+    comicNext.innerHTML = isLast ? '↺ Leer otra vez' : 'Siguiente <span aria-hidden="true">→</span>';
+    var thumbs = comicThumbs.querySelectorAll('.comic-thumb');
+    for (var i = 0; i < thumbs.length; i++) {
+      if (i === index) { thumbs[i].setAttribute('aria-current', 'page'); }
+      else { thumbs[i].removeAttribute('aria-current'); }
+    }
+    comicCenterThumb(index);
+    comicLive.textContent = 'Página ' + (index + 1) + ' de ' + total + ': ' + page.tag + '. ' + page.title;
+    comicSyncURL(true, index);
+  }
+
+  function comicStep(delta) {
+    var next = comicState.index + delta;
+    if (next < 0 || next >= COMIC_PAGES.length) { return; }
+    showComicPage(next, true);
+  }
+
+  function comicNextPage() {
+    if (comicState.index >= COMIC_PAGES.length - 1) {
+      showComicPage(0, true);
+      return;
+    }
+    comicStep(1);
+  }
+
+  function setComicImmersive(on) {
+    comicState.immersive = !!on;
+    comicView.classList.toggle('is-immersive', comicState.immersive);
+    document.body.classList.toggle('comic-immersive', comicState.immersive);
+    if (comicState.immersive) { comicStage.style.height = ''; }
+    else { sizeComicStage(); }
+    comicZoom.setAttribute('aria-pressed', comicState.immersive ? 'true' : 'false');
+    comicZoom.textContent = comicState.immersive ? '✕ Salir' : '🔍 Ampliar';
+    comicZoom.title = comicState.immersive ? 'Salir de la vista ampliada' : 'Ver el cómic a pantalla completa';
+    try { comicZoom.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function openComic(index, opts) {
+    opts = opts || {};
+    if (!comicState.open) {
+      comicState.returnView = cardView.hidden ? 'cover' : 'card';
+      comicState.returnFocus = opts.focusEl || document.activeElement;
+    }
+    comicClose.textContent = comicState.returnView === 'card' ? '← Volver a la carta' : '← Volver a la portada';
+    comicState.open = true;
+    coverView.hidden = true;
+    cardView.hidden = true;
+    statusBox.hidden = true;
+    comicView.hidden = false;
+    showComicPage(index === undefined ? 0 : index, false);
+    comicPreload();
+    window.scrollTo({ top: 0, behavior: opts.instant ? 'auto' : 'smooth' });
+    try { comicTitle.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function closeComic() {
+    if (!comicState.open) { return; }
+    if (comicState.immersive) { setComicImmersive(false); }
+    comicState.open = false;
+    comicSyncURL(false);
+    comicView.hidden = true;
+    if (comicState.returnView === 'card' && state.current) {
+      cardView.hidden = false;
+      coverView.hidden = true;
+    } else {
+      coverView.hidden = false;
+      cardView.hidden = true;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    var target = comicState.returnFocus;
+    if (!target || !document.contains(target)) {
+      target = comicState.returnView === 'card' ? headerComic : openComicBtn;
+    }
+    try { target.focus({ preventScroll: true }); } catch (e) {}
+    if (comicState.pendingError) {
+      var pending = comicState.pendingError;
+      comicState.pendingError = null;
+      fail(pending);
+    }
+  }
+
+  function buildComicThumbs() {
+    comicThumbs.innerHTML = COMIC_PAGES.map(function (page, i) {
+      return '<button type="button" class="comic-thumb" data-page="' + i + '" aria-label="Página ' + (i + 1) + ': ' + attr(page.tag) + '. ' + attr(page.title) + '">' +
+        '<img src="' + attr(page.thumb) + '" alt="" width="92" height="68" loading="lazy">' +
+        '<span aria-hidden="true">' + (i + 1) + '</span></button>';
+    }).join('');
+    comicThumbs.addEventListener('click', function (event) {
+      var btn = event.target.closest ? event.target.closest('.comic-thumb') : null;
+      if (!btn) { return; }
+      showComicPage(Number(btn.getAttribute('data-page')), true);
+    });
   }
 
   $('backToHub').href = '../mundo-mireia.html?avatar=restored&profile=' + encodeURIComponent(profileId);
@@ -843,7 +1356,10 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:n
   var resizeTimer = null;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { if (!cardView.hidden) { sizeStage(); } }, 150);
+    resizeTimer = setTimeout(function () {
+      if (!cardView.hidden) { sizeStage(); }
+      if (comicState.open) { sizeComicStage(); }
+    }, 150);
   });
   if (typeof ResizeObserver !== 'undefined') {
     var stageObserver = new ResizeObserver(function () {
@@ -852,6 +1368,68 @@ button.ghost:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:n
     stageObserver.observe(flipFront);
     stageObserver.observe(backPanel);
   }
+
+  /* ---------- Cómic digital: eventos ---------- */
+  buildComicThumbs();
+  function comicOpenFrom(btn) {
+    return function () { openComic(0, { focusEl: btn }); };
+  }
+  openComicBtn.addEventListener('click', comicOpenFrom(openComicBtn));
+  openComicCover.addEventListener('click', comicOpenFrom(openComicCover));
+  headerComic.addEventListener('click', comicOpenFrom(headerComic));
+  comicClose.addEventListener('click', closeComic);
+  comicZoom.addEventListener('click', function () { setComicImmersive(!comicState.immersive); });
+  comicPrev.addEventListener('click', function () { comicStep(-1); });
+  comicArrowPrev.addEventListener('click', function () { comicStep(-1); });
+  comicNext.addEventListener('click', comicNextPage);
+  comicArrowNext.addEventListener('click', function () { comicStep(1); });
+
+  var swipe = { id: null, x: 0, y: 0 };
+  comicStage.addEventListener('pointerdown', function (event) {
+    if (event.pointerType === 'mouse' && event.button !== 0) { return; }
+    if (event.target.closest && event.target.closest('button')) { return; }
+    swipe.id = event.pointerId;
+    swipe.x = event.clientX;
+    swipe.y = event.clientY;
+  });
+  comicStage.addEventListener('pointerup', function (event) {
+    if (swipe.id === null || event.pointerId !== swipe.id) { return; }
+    var dx = event.clientX - swipe.x;
+    var dy = event.clientY - swipe.y;
+    swipe.id = null;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.2) { return; }
+    if (dx < 0) {
+      if (comicState.index < COMIC_PAGES.length - 1) { comicStep(1); }
+    } else {
+      comicStep(-1);
+    }
+  });
+  comicStage.addEventListener('pointercancel', function () { swipe.id = null; });
+
+  document.addEventListener('keydown', function (event) {
+    if (!comicState.open) { return; }
+    if (event.altKey || event.ctrlKey || event.metaKey) { return; }
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      if (comicState.immersive) { setComicImmersive(false); } else { closeComic(); }
+      return;
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      comicNextPage();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      comicStep(-1);
+    }
+  });
+
+  /* Enlace directo a una página: ?comic=1 ... ?comic=9 (o #comic). */
+  var initialComic = null;
+  if (params.has('comic') || location.hash === '#comic') {
+    var comicParam = parseInt(params.get('comic'), 10);
+    initialComic = isNaN(comicParam) ? 0 : Math.max(0, Math.min(COMIC_PAGES.length - 1, comicParam - 1));
+  }
+  if (initialComic !== null) { openComic(initialComic, { instant: true }); }
 
   fetch(DATA_URL, { cache: 'no-store' })
     .then(function (response) {
