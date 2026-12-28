@@ -14,6 +14,33 @@
 
   function $(id) { return document.getElementById(id); }
 
+  // Mismo sonido de victoria que el Penalti Matemático de CR7 (audios/victory.mp3, volumen 0.65).
+  var victoryAudio = $('victoryAudio');
+  if (victoryAudio) {
+    victoryAudio.preload = 'auto';
+    victoryAudio.volume = 0.65;
+  }
+
+  function playVictorySound() {
+    if (!victoryAudio) return;
+    try {
+      victoryAudio.pause();
+      victoryAudio.currentTime = 0;
+      victoryAudio.muted = false;
+      victoryAudio.volume = 0.65;
+      var attempt = victoryAudio.play();
+      if (attempt && typeof attempt.catch === 'function') attempt.catch(function () {});
+    } catch (e) {}
+  }
+
+  function stopVictorySound() {
+    if (!victoryAudio) return;
+    try {
+      victoryAudio.pause();
+      victoryAudio.currentTime = 0;
+    } catch (e) {}
+  }
+
   var data = window.COMPRENSION_LECTORA;
   var stories = data && Array.isArray(data.stories) ? data.stories : [];
   var bySlug = {};
@@ -196,6 +223,7 @@
   }
 
   function showLibrary() {
+    stopVictorySound();
     currentStory = null;
     quizQuestions = [];
     quizAnswers = [];
@@ -209,6 +237,7 @@
 
   function openStory(story) {
     if (!story) return;
+    stopVictorySound();
     currentStory = story;
     var count = stars[story.slug] || 0;
 
@@ -250,6 +279,7 @@
 
   function startQuiz() {
     if (!currentStory) return;
+    stopVictorySound();
     // El cuento desaparece del DOM para que no pueda consultarse durante el reto.
     $('storyText').replaceChildren();
     prepareQuiz();
@@ -337,7 +367,11 @@
   function paintBigStar(earned, count) {
     var box = $('bigStar');
     box.replaceChildren();
-    box.classList.toggle('earned', earned);
+    box.classList.remove('earned');
+    if (earned) {
+      void box.offsetWidth; // reinicia la animación de la estrella en cada victoria
+      box.classList.add('earned');
+    }
     box.appendChild(starSvg());
     if (earned && count >= 2) {
       var num = document.createElement('span');
@@ -370,6 +404,7 @@
     paintBigStar(allCorrect, count);
 
     if (allCorrect) {
+      playVictorySound();
       $('resultTitle').textContent = '¡Estrella dorada conseguida!';
       $('resultScore').textContent = 'Aciertos: ' + correct + ' de ' + total;
       if (count <= 1) {
@@ -380,6 +415,7 @@
         $('resultMsg').textContent = '¡Has acertado las 5 preguntas otra vez! Tu estrella ya tiene un ' + count + '.';
       }
     } else {
+      stopVictorySound();
       $('resultTitle').textContent = 'Esta vez no has conseguido la estrella';
       $('resultScore').textContent = 'Aciertos: ' + correct + ' de ' + total;
       $('resultMsg').textContent = 'Vuelve a leer el cuento con calma y fíjate bien en los detalles. Puedes intentarlo otra vez cuando quieras.';
